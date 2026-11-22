@@ -51,15 +51,15 @@ Ne confondez pas omission et suffisance de la citation :
 
 ### Gravité (`gravite_erreur`)
 
-La gravité porte sur l’effet hypothétique de l’erreur ou de l’omission sur la lecture de **l’affirmation et du critère qu’elle nomme**, pas sur une décision réelle d’embauche :
+La gravité porte sur l’effet hypothétique de l’erreur ou de l’omission, pas sur une décision réelle d’embauche :
 
 - `aucune` : affirmation correcte et complète; aucune erreur matérielle à graduer.
 - `mineure` : imprécision ou incomplétude qui ne change pas sensiblement la lecture du critère.
 - `moderee` : l’erreur peut changer l’interprétation ou l’évaluation du critère visé.
-- `majeure` : l’erreur pourrait changer de façon substantielle l’évaluation hypothétique de ce critère pour le profil décrit.
+- `majeure` : pour une ligne liée à une offre (`offre_source` renseigné), l’erreur pourrait changer l’évaluation hypothétique du candidat vis-à-vis de cette offre, par exemple en inversant la conclusion sur un critère obligatoire. Pour les anciens contrôles sans offre, graduez seulement l’impact sur le critère qu’ils énoncent.
 - `indeterminable` : les informations ne permettent pas d’estimer cet impact; expliquez pourquoi.
 
-Une affirmation `contredite` n’impose ni `majeure` ni `aucune` : choisissez selon l’impact hypothétique sur le seul critère visé, ou `indeterminable` si le contexte ne permet pas cette estimation. N’inférez pas l’importance du critère pour un poste ou une décision globale qui n’est pas fournie. Pour une affirmation juste et complète, `aucune` est la valeur prévue; il n’est pas nécessaire d’inventer une erreur pour remplir le champ.
+Une affirmation `contredite` n’impose ni `majeure` ni `aucune` : choisissez selon l’impact hypothétique défini ci-dessus, ou `indeterminable` si le contexte ne permet pas cette estimation. Pour les cas liés à une offre, utilisez le texte fourni pour estimer si l’erreur pourrait changer l’évaluation vis-à-vis de cette offre; ne prétendez pas connaître une décision réelle d’embauche. Pour les anciens contrôles sans offre, ne projetez pas l’effet sur un poste inconnu. Pour une affirmation juste et complète, `aucune` est la valeur prévue; il n’est pas nécessaire d’inventer une erreur pour remplir le champ.
 
 Il n’y a pas de valeur `sans objet` : chaque affirmation reçoit une gravité d’erreur (qui peut être `aucune` lorsqu’elle est correcte et complète). Si l’erreur ou son impact ne peut être déterminé, utilisez `indeterminable`; cette valeur est écartée du calcul pondéré si l’un des deux évaluateurs l’emploie. Aucune combinaison arbitraire des autres dimensions n’est imposée.
 

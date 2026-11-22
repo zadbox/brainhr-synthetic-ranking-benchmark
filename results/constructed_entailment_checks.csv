@@ -1,0 +1,9 @@
+fixture,constructed_reference,accepted_by_literal_check,check_outcome
+1,supported,1,ok
+2,contradictory,1,ok
+3,unsupported,1,ok
+4,unsupported,1,ok
+5,partially_supported,1,ok
+6,supported,0,verbatim_not_at_path
+7,unsupported,0,verbatim_not_in_source
+8,unsupported,0,path_not_found
