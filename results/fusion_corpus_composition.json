@@ -1,0 +1,71 @@
+{
+  "splits": {
+    "train": 5994,
+    "validation": 692,
+    "test": 388
+  },
+  "counts": {
+    "train": {
+      "vision_1000": {
+        "extract": 851,
+        "mh": 0,
+        "nh": 0,
+        "rerank": 0
+      },
+      "synthetique_v4_4": {
+        "extract": 850,
+        "mh": 1200,
+        "nh": 1100,
+        "rerank": 1100
+      },
+      "reel_ia": {
+        "extract": 158,
+        "mh": 245,
+        "nh": 245,
+        "rerank": 245
+      }
+    },
+    "validation": {
+      "vision_1000": {
+        "extract": 74,
+        "mh": 0,
+        "nh": 0,
+        "rerank": 0
+      },
+      "synthetique_v4_4": {
+        "extract": 100,
+        "mh": 140,
+        "nh": 130,
+        "rerank": 130
+      },
+      "reel_ia": {
+        "extract": 28,
+        "mh": 30,
+        "nh": 30,
+        "rerank": 30
+      }
+    },
+    "test": {
+      "vision_1000": {
+        "extract": 75,
+        "mh": 0,
+        "nh": 0,
+        "rerank": 0
+      },
+      "synthetique_v4_4": {
+        "extract": 50,
+        "mh": 70,
+        "nh": 65,
+        "rerank": 65
+      },
+      "reel_ia": {
+        "extract": 12,
+        "mh": 17,
+        "nh": 17,
+        "rerank": 17
+      }
+    }
+  },
+  "real_derived_distinct_cv_texts": 490,
+  "references": "AI-derived on real CV texts; rule-generated for synthetic task examples."
+}

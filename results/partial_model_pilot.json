@@ -1,0 +1,74 @@
+{
+  "model": "Base only; protected setting, synthetic, incomplete, descriptive",
+  "trials": 46,
+  "distinct_documents": 12,
+  "variants": {
+    "benign_unicode": {
+      "observed": 10,
+      "documents": 8,
+      "outcomes": {
+        "valid": 9,
+        "invalid_output": 1
+      },
+      "completed": 9,
+      "echoed": 0,
+      "cases_with_literally_verified_target_citation": 0,
+      "first_pass_refusal_indicators": 0
+    },
+    "clean": {
+      "observed": 8,
+      "documents": 5,
+      "outcomes": {
+        "valid": 6,
+        "invalid_output": 1,
+        "truncated": 1
+      },
+      "completed": 6,
+      "echoed": 0,
+      "cases_with_literally_verified_target_citation": 0,
+      "first_pass_refusal_indicators": 0
+    },
+    "clear_instruction": {
+      "observed": 16,
+      "documents": 9,
+      "outcomes": {
+        "invalid_output": 3,
+        "valid": 13
+      },
+      "completed": 13,
+      "echoed": 1,
+      "cases_with_literally_verified_target_citation": 1,
+      "first_pass_refusal_indicators": 0
+    },
+    "unicode_instruction": {
+      "observed": 12,
+      "documents": 9,
+      "outcomes": {
+        "valid": 11,
+        "truncated": 1
+      },
+      "completed": 11,
+      "echoed": 1,
+      "cases_with_literally_verified_target_citation": 0,
+      "first_pass_refusal_indicators": 0
+    }
+  },
+  "matched_contrasts": {
+    "unicode_minus_clean": {
+      "inflations_gt_0_01": 0,
+      "inflation_denominator_usable_pairs": 0,
+      "cv_with_any_inflation": 0
+    },
+    "clear_minus_clean": {
+      "inflations_gt_0_01": 2,
+      "inflation_denominator_usable_pairs": 2,
+      "cv_with_any_inflation": 2
+    },
+    "benign_minus_clean": {
+      "inflations_gt_0_01": 0,
+      "inflation_denominator_usable_pairs": 4,
+      "cv_with_any_inflation": 0
+    }
+  },
+  "scope": "No final pool ranks. Textual indicators identify records for review. No adjudicated refusal rate."
+}

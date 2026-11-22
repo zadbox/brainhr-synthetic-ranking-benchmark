@@ -1,0 +1,7 @@
+{
+  "base": "meta-llama/Meta-Llama-3-8B-Instruct",
+  "base_revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+  "adapter": "mounimzad/Llama-3-BrainHR-QLoRA-Fusion-20261110",
+  "adapter_weights_sha256": "20cfe4592625d5a507d75ed50dd5fa40f0ff006bfb760d36caea78e72feca900",
+  "dataset": "mounimzad/brainhr-fusion-annotations-20261110"
+}

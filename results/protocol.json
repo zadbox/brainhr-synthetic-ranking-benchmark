@@ -1,0 +1,45 @@
+{
+  "seed": 2026112205,
+  "missions_per_split": 30,
+  "n_candidates_per_mission": 25,
+  "domains": [
+    "administrative",
+    "data",
+    "finance",
+    "healthcare",
+    "logistics",
+    "marketing",
+    "software"
+  ],
+  "calibration_templates": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "evaluation_templates": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "tau": 0.72,
+  "positive": "synthetic balanced relevance >= 3 / 4",
+  "objective": "maximum calibration macro shortlist F1; ties smallest K then smallest bonus multiplier",
+  "K": [
+    5,
+    10,
+    15
+  ],
+  "bonus_scale": [
+    0,
+    0.5,
+    1
+  ],
+  "encoder": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "fixed_date": "2026-11-03",
+  "duplicate_rule": "cross-split mission/candidate/offer IDs, template IDs, exact CV/offer text or word five-gram Jaccard >=0.8 cause the experiment to stop without scoring",
+  "evaluation": "single mission-level evaluation of frozen settings; generator-supplied CV structure and relevance; no LLM reranker",
+  "generator_sha256": "20102ed1a2bbf8e37f1efc99203520ffcdd05d74c65df13839291411395ae78b",
+  "scoring_sha256": "6da299bb9c15b83fbe21205c350743b00f8bf0a01ed9263d25919a50b3e2a846"
+}

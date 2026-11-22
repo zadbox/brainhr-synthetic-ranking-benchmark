@@ -1,0 +1,16 @@
+{
+  "candidate_id_overlap": 0,
+  "template_id_overlap": 0,
+  "mission_id_overlap": 0,
+  "offer_id_overlap": 0,
+  "cv_text": {
+    "max_jaccard": 0.1254355400696864,
+    "pairs_ge_080": 0,
+    "exact_text_overlaps": 0
+  },
+  "offer_text": {
+    "max_jaccard": 0.3508771929824561,
+    "pairs_ge_080": 0,
+    "exact_text_overlaps": 0
+  }
+}

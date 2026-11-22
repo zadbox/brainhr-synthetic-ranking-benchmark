@@ -1,0 +1,92 @@
+{
+  "calibration": {
+    "archetype": {
+      "adjacent": 144,
+      "expert": 70,
+      "junior": 112,
+      "off_domain": 120,
+      "solid": 131,
+      "stuffer": 116,
+      "undersold": 57
+    },
+    "domain": {
+      "administrative": 5,
+      "data": 5,
+      "finance": 4,
+      "healthcare": 4,
+      "logistics": 4,
+      "marketing": 4,
+      "software": 4
+    },
+    "language": {
+      "en": 354,
+      "fr": 396
+    },
+    "phi_gt": {
+      "0": 376,
+      "1": 374
+    },
+    "relevance": {
+      "0.0": 230,
+      "0.5": 92,
+      "1.0": 90,
+      "1.5": 59,
+      "2.0": 33,
+      "2.5": 25,
+      "3.0": 36,
+      "3.5": 32,
+      "4.0": 153
+    },
+    "template_id": {
+      "t0": 188,
+      "t1": 209,
+      "t2": 183,
+      "t3": 170
+    }
+  },
+  "evaluation": {
+    "archetype": {
+      "adjacent": 161,
+      "expert": 82,
+      "junior": 106,
+      "off_domain": 115,
+      "solid": 126,
+      "stuffer": 105,
+      "undersold": 55
+    },
+    "domain": {
+      "administrative": 5,
+      "data": 5,
+      "finance": 4,
+      "healthcare": 4,
+      "logistics": 4,
+      "marketing": 4,
+      "software": 4
+    },
+    "language": {
+      "en": 383,
+      "fr": 367
+    },
+    "phi_gt": {
+      "0": 382,
+      "1": 368
+    },
+    "relevance": {
+      "0.0": 235,
+      "0.5": 97,
+      "1.0": 91,
+      "1.5": 44,
+      "2.0": 31,
+      "2.5": 19,
+      "3.0": 38,
+      "3.5": 40,
+      "4.0": 155
+    },
+    "template_id": {
+      "t4": 186,
+      "t5": 174,
+      "t6": 198,
+      "t7": 192
+    }
+  }
+}

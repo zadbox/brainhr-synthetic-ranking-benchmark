@@ -1,0 +1,55 @@
+{
+  "best": {
+    "k": 15,
+    "bonus_scale": 0,
+    "calibration_f1": 0.6073576843406565
+  },
+  "grid": [
+    {
+      "k": 5,
+      "bonus_scale": 0,
+      "calibration_f1": 0.44056980056980055
+    },
+    {
+      "k": 5,
+      "bonus_scale": 0.5,
+      "calibration_f1": 0.44612535612535614
+    },
+    {
+      "k": 5,
+      "bonus_scale": 1,
+      "calibration_f1": 0.43544159544159544
+    },
+    {
+      "k": 10,
+      "bonus_scale": 0,
+      "calibration_f1": 0.599276544175925
+    },
+    {
+      "k": 10,
+      "bonus_scale": 0.5,
+      "calibration_f1": 0.5881654330648138
+    },
+    {
+      "k": 10,
+      "bonus_scale": 1,
+      "calibration_f1": 0.5881654330648138
+    },
+    {
+      "k": 15,
+      "bonus_scale": 0,
+      "calibration_f1": 0.6073576843406565
+    },
+    {
+      "k": 15,
+      "bonus_scale": 0.5,
+      "calibration_f1": 0.6073576843406565
+    },
+    {
+      "k": 15,
+      "bonus_scale": 1,
+      "calibration_f1": 0.6073576843406565
+    }
+  ],
+  "protocol_sha256": "fdda34efe0cfd7bb291813df551b5e107a72c7a42fb4b6d54569c3696aad367d"
+}

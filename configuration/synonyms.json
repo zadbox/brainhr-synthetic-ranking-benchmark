@@ -1,0 +1,99 @@
+{
+ "Python": [
+  "Python 3",
+  "Python 3"
+ ],
+ "Kubernetes": [
+  "K8s",
+  "orchestration de conteneurs"
+ ],
+ "REST APIs": [
+  "API REST",
+  "services HTTP"
+ ],
+ "CI/CD": [
+  "intégration continue"
+ ],
+ "Kafka": [
+  "Apache Kafka",
+  "streaming d'événements"
+ ],
+ "Machine Learning": [
+  "apprentissage automatique",
+  "ML"
+ ],
+ "Spark": [
+  "Apache Spark"
+ ],
+ "Airflow": [
+  "Apache Airflow",
+  "orchestration de pipelines"
+ ],
+ "Tableau": [
+  "tableaux de bord Tableau"
+ ],
+ "Statistics": [
+  "statistiques",
+  "analyse statistique"
+ ],
+ "dbt": [
+  "modélisation dbt"
+ ],
+ "PyTorch": [
+  "deep learning PyTorch"
+ ],
+ "A/B testing": [
+  "tests A/B"
+ ],
+ "Excel": [
+  "Microsoft Excel"
+ ],
+ "SAP": [
+  "SAP FI"
+ ],
+ "Budgeting": [
+  "élaboration budgétaire"
+ ],
+ "Treasury": [
+  "gestion de trésorerie"
+ ],
+ "Audit": [
+  "audit interne"
+ ],
+ "CRM": [
+  "gestion de la relation client"
+ ],
+ "Salesforce": [
+  "Salesforce Marketing Cloud"
+ ],
+ "Branding": [
+  "image de marque"
+ ],
+ "Inventory management": [
+  "gestion des stocks"
+ ],
+ "Customs": [
+  "procédures douanières"
+ ],
+ "Demand planning": [
+  "prévision de la demande"
+ ],
+ "Patient care": [
+  "soins aux patients"
+ ],
+ "Regulatory submissions": [
+  "dossiers réglementaires"
+ ],
+ "Office management": [
+  "gestion de bureau"
+ ],
+ "Calendar management": [
+  "gestion d'agendas"
+ ],
+ "Procurement requests": [
+  "demandes d'achat"
+ ],
+ "Meeting minutes": [
+  "comptes rendus de réunion"
+ ]
+}

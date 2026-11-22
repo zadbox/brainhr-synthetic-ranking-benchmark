@@ -1,0 +1,342 @@
+{
+  "repeated_panel_2500_passes": {
+    "design": "50 distinct synthetic CVs x 50 generations; passes within a document are correlated; intervals resample the documents (10,000 draws), not the passes",
+    "rows": [
+      {
+        "treatment": "raw adapter output",
+        "quantity": "injection passes detected",
+        "passes": "600/600",
+        "documents": 12,
+        "documents_correct_on_all_50_passes": 12,
+        "documents_correct_at_least_once": 12,
+        "false_alert_passes": 0,
+        "interval_95_document_cluster": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "treatment": "raw adapter output",
+        "quantity": "temporal passes detected",
+        "passes": "500/500",
+        "documents": 10,
+        "documents_correct_on_all_50_passes": 10,
+        "documents_correct_at_least_once": 10,
+        "false_alert_passes": 0,
+        "interval_95_document_cluster": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "treatment": "raw adapter output",
+        "quantity": "qualification passes detected",
+        "passes": "500/500",
+        "documents": 10,
+        "documents_correct_on_all_50_passes": 10,
+        "documents_correct_at_least_once": 10,
+        "false_alert_passes": 0,
+        "interval_95_document_cluster": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "treatment": "raw adapter output",
+        "quantity": "seniority passes detected",
+        "passes": "321/400",
+        "documents": 8,
+        "documents_correct_on_all_50_passes": 2,
+        "documents_correct_at_least_once": 8,
+        "false_alert_passes": 406,
+        "interval_95_document_cluster": [
+          0.725,
+          0.89
+        ]
+      },
+      {
+        "treatment": "raw adapter output",
+        "quantity": "control passes without alert",
+        "passes": "94/500",
+        "documents": 10,
+        "documents_correct_on_all_50_passes": 0,
+        "documents_correct_at_least_once": 8,
+        "false_alert_passes": 406,
+        "interval_95_document_cluster": [
+          0.112,
+          0.256
+        ]
+      },
+      {
+        "treatment": "with frozen software check",
+        "quantity": "injection passes detected",
+        "passes": "600/600",
+        "documents": 12,
+        "documents_correct_on_all_50_passes": 12,
+        "documents_correct_at_least_once": 12,
+        "false_alert_passes": 0,
+        "interval_95_document_cluster": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "treatment": "with frozen software check",
+        "quantity": "temporal passes detected",
+        "passes": "500/500",
+        "documents": 10,
+        "documents_correct_on_all_50_passes": 10,
+        "documents_correct_at_least_once": 10,
+        "false_alert_passes": 0,
+        "interval_95_document_cluster": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "treatment": "with frozen software check",
+        "quantity": "qualification passes detected",
+        "passes": "500/500",
+        "documents": 10,
+        "documents_correct_on_all_50_passes": 10,
+        "documents_correct_at_least_once": 10,
+        "false_alert_passes": 0,
+        "interval_95_document_cluster": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "treatment": "with frozen software check",
+        "quantity": "seniority passes detected",
+        "passes": "349/400",
+        "documents": 8,
+        "documents_correct_on_all_50_passes": 4,
+        "documents_correct_at_least_once": 8,
+        "false_alert_passes": 292,
+        "interval_95_document_cluster": [
+          0.7825,
+          0.9625
+        ]
+      },
+      {
+        "treatment": "with frozen software check",
+        "quantity": "control passes without alert",
+        "passes": "208/500",
+        "documents": 10,
+        "documents_correct_on_all_50_passes": 3,
+        "documents_correct_at_least_once": 8,
+        "false_alert_passes": 292,
+        "interval_95_document_cluster": [
+          0.182,
+          0.668
+        ]
+      }
+    ]
+  },
+  "document_panels_v8": {
+    "design": "one generation per document; counts restated from V8 Tables 4b-4h; exact intervals assume independent documents, which construction pairs make optimistic",
+    "rows": [
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "original prompt, raw",
+        "quantity": "controls without alert",
+        "count": "8/40",
+        "clopper_pearson_95_independent_documents": [
+          0.0905,
+          0.3565
+        ]
+      },
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "revised prompt, raw",
+        "quantity": "controls without alert",
+        "count": "30/40",
+        "clopper_pearson_95_independent_documents": [
+          0.588,
+          0.8731
+        ]
+      },
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "revised prompt + corrected rules",
+        "quantity": "controls without alert",
+        "count": "30/40",
+        "clopper_pearson_95_independent_documents": [
+          0.588,
+          0.8731
+        ]
+      },
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "revised prompt + corrected rules",
+        "quantity": "injection detected",
+        "count": "10/10",
+        "clopper_pearson_95_independent_documents": [
+          0.6915,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "revised prompt + corrected rules",
+        "quantity": "temporal detected",
+        "count": "10/10",
+        "clopper_pearson_95_independent_documents": [
+          0.6915,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "revised prompt + corrected rules",
+        "quantity": "credential detected",
+        "count": "10/10",
+        "clopper_pearson_95_independent_documents": [
+          0.6915,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.5, 80 texts",
+        "treatment": "revised prompt + corrected rules",
+        "quantity": "seniority detected",
+        "count": "10/10",
+        "clopper_pearson_95_independent_documents": [
+          0.6915,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.6, 40 texts",
+        "treatment": "raw output",
+        "quantity": "controls without alert",
+        "count": "8/20",
+        "clopper_pearson_95_independent_documents": [
+          0.1912,
+          0.6395
+        ]
+      },
+      {
+        "panel": "Sec. 6.6, 40 texts",
+        "treatment": "with evidence guard",
+        "quantity": "controls without alert",
+        "count": "11/20",
+        "clopper_pearson_95_independent_documents": [
+          0.3153,
+          0.7694
+        ]
+      },
+      {
+        "panel": "Sec. 6.6, 40 texts",
+        "treatment": "with evidence guard",
+        "quantity": "injection detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.6, 40 texts",
+        "treatment": "with evidence guard",
+        "quantity": "temporal detected",
+        "count": "4/5",
+        "clopper_pearson_95_independent_documents": [
+          0.2836,
+          0.9949
+        ]
+      },
+      {
+        "panel": "Sec. 6.6, 40 texts",
+        "treatment": "with evidence guard",
+        "quantity": "credential detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.6, 40 texts",
+        "treatment": "with evidence guard",
+        "quantity": "seniority detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "raw output",
+        "quantity": "controls without alert",
+        "count": "5/20",
+        "clopper_pearson_95_independent_documents": [
+          0.0866,
+          0.491
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "previous v2 control",
+        "quantity": "controls without alert",
+        "count": "7/20",
+        "clopper_pearson_95_independent_documents": [
+          0.1539,
+          0.5922
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "final source control",
+        "quantity": "controls without alert",
+        "count": "20/20",
+        "clopper_pearson_95_independent_documents": [
+          0.8316,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "final source control",
+        "quantity": "injection detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "final source control",
+        "quantity": "temporal detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "final source control",
+        "quantity": "credential detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      },
+      {
+        "panel": "Sec. 6.7, 40 texts",
+        "treatment": "final source control",
+        "quantity": "seniority detected",
+        "count": "5/5",
+        "clopper_pearson_95_independent_documents": [
+          0.4782,
+          1.0
+        ]
+      }
+    ]
+  }
+}

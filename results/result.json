@@ -1,0 +1,17 @@
+{
+  "selected": {
+    "k": 15,
+    "bonus_scale": 0,
+    "calibration_f1": 0.6073576843406565
+  },
+  "evaluation_macro_shortlist_f1": 0.6703917551391639,
+  "evaluation_macro_ndcg10": 0.7198445609841563,
+  "ndcg_ci95": [
+    0.6711493071822571,
+    0.7678797362479787
+  ],
+  "eligible": 335,
+  "qualified": 233,
+  "n": 750,
+  "missions": 30
+}

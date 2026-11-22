@@ -1,0 +1,23 @@
+{
+  "training_rows": 5994,
+  "source_file_sha256": "2d12a1a2fdf7b06c9f52784505fbe8b1d5947e34c09843c26525894d8f65565e",
+  "cv_text": {
+    "train_rows_with_field": 5994,
+    "distinct_training_texts": 4179,
+    "distinct_evaluation_texts": 750,
+    "max_jaccard": 0.0058309037900874635,
+    "pairs_ge_080": 0,
+    "exact_text_overlaps": 0
+  },
+  "offer_text": {
+    "train_rows_with_field": 4135,
+    "distinct_training_texts": 211,
+    "distinct_evaluation_texts": 30,
+    "max_jaccard": 0.028169014084507043,
+    "pairs_ge_080": 0,
+    "exact_text_overlaps": 0
+  },
+  "candidate_id_intersection": 0,
+  "offer_id_intersection": 0,
+  "scope": "Available text fields in the retained 5,994 adapter-training task rows only. IDs are source-specific. Missing job texts are excluded. Historical data and encoder/base-model pretraining are not covered."
+}
