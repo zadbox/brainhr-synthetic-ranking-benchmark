@@ -6,6 +6,8 @@ This repository holds the evaluation code, the fictional ranking benchmark, the 
 
 All CVs, candidates, offers, contact strings and organisations in both repositories are fictitious. No real CV and no text derived from a real CV is included.
 
+> **Confidentiality of real CVs.** CVs received from client organisations and candidates are confidential and are not shared, in any form: no text, extract, file name or identifier. To let readers inspect and rerun every component, we release synthetic CVs and offers built for this purpose instead.
+
 ---
 
 ## Contents
