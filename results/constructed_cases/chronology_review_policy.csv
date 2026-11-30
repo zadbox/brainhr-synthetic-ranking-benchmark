@@ -1,0 +1,23 @@
+﻿case,old_min_one_year_pass,proposed_disposition
+gap_0_non renseignée,1,meets_documented_year
+gap_0_formation,1,meets_documented_year
+gap_0_congé familial,1,meets_documented_year
+gap_5_non renseignée,1,meets_documented_year
+gap_5_formation,1,meets_documented_year
+gap_5_congé familial,1,meets_documented_year
+gap_6_non renseignée,1,meets_documented_year
+gap_6_formation,1,meets_documented_year
+gap_6_congé familial,1,meets_documented_year
+gap_12_non renseignée,1,meets_documented_year
+gap_12_formation,1,meets_documented_year
+gap_12_congé familial,1,meets_documented_year
+dob_2004-05,1,meets_documented_year
+dob_1990-05,1,meets_documented_year
+missing_start,0,human_review
+bad_end,1,human_review
+missing_end,1,human_review
+declared_ongoing,1,meets_documented_year
+inverted,0,human_review
+future,1,human_review
+salaried,1,meets_documented_year
+freelance,1,meets_documented_year

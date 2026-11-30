@@ -39,6 +39,23 @@ The compact replay starts from [frozen candidate scores](results/interventions.c
 - [Eight constructed claim–evidence checks](results/constructed_entailment_checks.csv) cross literal acceptance with the construction label. Four of six claims that were not fully supported passed the literal verifier. The challenge set is deliberately selected.
 - [Human annotation guidelines](annotation_guidelines.md) document entailment, material omissions and severity. The reader protocol requires independent responses and documented adjudication. The public release contains no signed ratings or personal reader identifiers.
 
+## Offline replay of the four-role evaluation
+
+The [offline replay](offline_replay/reproducer/replay.py) needs no GPU and only the Python standard library. Run `python offline_replay/reproducer/replay.py`. It checks the code fingerprints in [EXECUTED_CODE_HASHES.json](offline_replay/reproducer/EXECUTED_CODE_HASHES.json) and the frozen evaluator. It then re-scores the 150 raw synthetic Extract generations of [vision75.jsonl](offline_replay/reproducer/vision75.jsonl) (75 per arm, base and adapted). Finally it verifies the 776 recorded call entries of [call_ledger.csv](offline_replay/results/call_ledger.csv) (388 tasks in each of the two arms) against the per-role aggregates in [inference_by_role.csv](offline_replay/results/inference_by_role.csv).
+
+The call ledger is numeric. It holds role, source label, latency, token counts, format acceptance and citation counts, and no CV, offer or model text. The adapted arm scores Vision Extract F1 0.996 and the base arm 0.
+
+`python offline_replay/reproducer/replay_scores.py` replays the false-rejection counts and the 30 mission rankings from stored numeric features. [synthetic_per_mission.csv](offline_replay/results/synthetic_per_mission.csv) lists the per-mission comparison.
+
+[Model configuration](offline_replay/reproducer/config/) records the software versions, the training hyperparameters and the reconstructed command. The [training launcher](offline_replay/reproducer/engine/studies/qlora_nf4_reproduction_20261106/lanceur/lancer_qlora_nf4.py) sets NF4 4-bit quantization with double quantization and BF16 compute. The [frozen corpus record](offline_replay/reproducer/engine/studies/qlora_nf4_reproduction_20261106/evaluation/fusion_reelle_ia/CORPUS_FIGE.json) gives 5,994 training rows.
+
+For this release, execution-budget and hardware details were removed from the configuration files and from launcher comments. The launcher fingerprint was recomputed after that edit; no executable line changed.
+
+## Constructed difficult cases
+
+- [Chronology cases](results/constructed_cases/chronology_cases.csv) and their [review policy](results/constructed_cases/chronology_review_policy.csv) cover 22 constructed date situations: unparsed start dates, unreadable or missing end dates, inverted and future periods, employment gaps, overlaps and declared ongoing roles. Each case has its flags and proposed disposition.
+- [Verification trap cases](results/constructed_cases/verify_trap_cases.json) list the eight constructed claims with their text, cited JSON path, construction label and literal-verifier outcome. They include a negated skill, an action attributed to another person, a seniority overstatement, a quotation linked to the wrong path and a quotation absent from the CV. The labels are designer labels, not independent annotations.
+
 ## Model and corpus availability
 
 The released [system prompts](configuration/system_prompts.json), [adapter configuration](configuration/adapter_config.json), [observed hyperparameters](configuration/observed_training_run.json) and [version lock](configuration/verrou_original.json) describe the four-role revision adapter. For this benchmark the neural pre-ranking stage uses only the MiniLM encoder. The QLoRA checkpoint participates only in the separate downstream dataset described above.

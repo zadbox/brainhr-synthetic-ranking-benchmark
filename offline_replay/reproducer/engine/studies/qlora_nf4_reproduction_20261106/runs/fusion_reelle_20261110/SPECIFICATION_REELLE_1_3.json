@@ -1,0 +1,2469 @@
+{
+  "version": "1.3",
+  "date": "2026-11-10",
+  "titre": "Contrat réel exploratoire1.3: faits inconnus et précision des dates préservés, aucune imputation",
+  "statut": "Contrat opérationnel exploratoire préparé le10novembre2026 sous instruction utilisateur pour annotations machine de copies désidentifiées. Pas une validation BRAIN ou une annotation humaine indépendante. Les6000conversations synthétiques restent au contrat1.2. Choix de projection et de supervision supplémentaires explicitement distincts du manuscrit et de l’oracleV4.4.",
+  "regle": "Faits bruts annotés par IA et ancrés sur le document source; dérivations temporelles calculées par code. Un champ absent ou une association indéterminée ne sont pas inventés. Les sources historiques documentent le contrat de base1.2; les extensions1.3 sont des choix opérationnels déclarés, pas des exigences attribuées au manuscrit.",
+  "sources": {
+    "MS": {
+      "chemin": "ROOT:PAPER REVIEW/ARRAY-D-26-03875.pdf",
+      "sha256": "32dfb2b062d75546ab8670afcc2f1382b6438c8f31d24e7fd4780d0f705be88a",
+      "type": "pdf",
+      "court": "manuscrit soumis"
+    },
+    "HF_README": {
+      "chemin": "ROOT:huggingface_dataset/README.md",
+      "sha256": "bfcf42e2d07384acd9d9225b501b46276405a6fb6f8098fce931094566313171",
+      "type": "texte",
+      "oid_public": "97b4cea7e6f0b463ad241eab31f9cfe9a19b4f70",
+      "court": "README du jeu compagnon"
+    },
+    "HF_SCHEMA": {
+      "chemin": "ROOT:huggingface_dataset/annotation_schema.json",
+      "sha256": "f28f33cbf1fbaffb8cd6cc53dd0705cec2ec090cadf416fbe27d14527094893b",
+      "type": "json",
+      "oid_public": "a201c0a68e404c299319e6271607ce20b75fb971",
+      "court": "schéma du jeu compagnon"
+    },
+    "HF_GUIDE": {
+      "chemin": "ROOT:huggingface_dataset/annotation_guidelines.md",
+      "sha256": "ce66677baca83202b773e6b59fa7a573abac40c97e69da92db88f51ac236dfb7",
+      "type": "texte",
+      "oid_public": "648c3df41cd52a8bdf5f1ba0af68431081ec734b",
+      "court": "consignes d'annotation du jeu compagnon"
+    },
+    "HF_ANNOT": {
+      "chemin": "ROOT:huggingface_dataset/annotations.jsonl",
+      "sha256": "90bf962cbcc7f47d401f355f5c7f1ff64463253c28f021da850ff533bad8f7ce",
+      "type": "jsonl",
+      "oid_public": "393da38a7f60d04ec6e94512d5ef2262594eaff0",
+      "court": "15 exemples du jeu compagnon"
+    },
+    "ARBRE_PUBLIC": {
+      "chemin": "ETUDE:preuves/hf_api_2026-11-06/brainhr-plus_tree.json",
+      "sha256": "b7a0fc70dd01e9408fbb7a996de274c5ed0f5e5f7c6472747be87c2c02ec215e",
+      "type": "json",
+      "court": "arborescence publique du jeu compagnon, lue le 6 novembre 2026"
+    },
+    "MATRICE": {
+      "chemin": "ETUDE:matrice_nf4.json",
+      "sha256": "f9fba4388337dd5da45d217a99286a2daf3e3dc23f2eca9b44aa221a3d0a311f",
+      "type": "matrice",
+      "court": "matrice NF4"
+    },
+    "PROTOCOLE_PY": {
+      "chemin": "ETUDE:lanceur/protocole.py",
+      "sha256": "a3487d6cc9f131fea5f7801eb0568b1579417836ded518bcb2a809ee0b59c43c",
+      "type": "texte",
+      "court": "contrat de ligne du lanceur (lanceur/protocole.py)"
+    },
+    "PROTOCOLE_MD": {
+      "chemin": "ETUDE:PROTOCOLE_DONNEES_EVALUATION.md",
+      "sha256": "7d681ce1d55619ce9de91b5e384aafcef9b175b7e93e9d19c9caf601da780fde",
+      "type": "texte",
+      "court": "protocole de données"
+    },
+    "SPLITS_PY": {
+      "chemin": "RS:brainhr_plus/splits.py",
+      "sha256": "2e7595d176fe4b731129054636d9ed7576b8dd638c19d02e9af05d0cae0e73da",
+      "type": "texte",
+      "court": "audit des découpages (brainhr_plus/splits.py)"
+    }
+  },
+  "ligne": [
+    {
+      "chemin": "pair_id",
+      "choix": "fonction:reponse_id; une ligne par réponse annotée; les associations CV-offre construites sont déclarées comme telles, sans candidature observée."
+    },
+    {
+      "chemin": "candidate_id",
+      "choix": "Groupe conservateur par union transitive des identifiants/grappes/familles préparatoires et doublons exacts; pas une identité de personne certifiée."
+    },
+    {
+      "chemin": "cv_id",
+      "choix": "Pseudonyme du texte désidentifié distinct; les variantes non identiques restent liées au même groupe conservateur."
+    },
+    {
+      "chemin": "offer_id",
+      "choix": "Instantané structuré du produit, critères explicites seulement; annonce originale non retrouvée. Sans-offre propre au CV pour Extract."
+    },
+    {
+      "chemin": "mission_id",
+      "choix": "Famille préparatoire conservatrice d’offres pour séparation; ne certifie pas une mission réelle. Sans-mission propre au CV pour Extract."
+    },
+    {
+      "chemin": "template_id",
+      "choix": "Une consigne partagée par rôle réel est déclarée; ne prétend pas être disjointe entre splits. V4.4 garde ses templates disjoints et Vision ses3templates partagés déclarés."
+    },
+    {
+      "chemin": "fictif",
+      "choix": "false pour source reel_ia, true pour les deux sources synthétiques; aucun changement de nature via annotation."
+    },
+    {
+      "chemin": "provenance",
+      "choix": "Annotation machine directe Codex, révision exacte non exposée, human_validated=false; normaliseur et entrées liés par empreintes. Brouillons Llama locaux refusés pour qualité."
+    },
+    {
+      "chemin": "specification_sha256",
+      "choix": "Contrat source:1.3 pour réel,1.2 inchangé pour6000synthétiques; aucune migration silencieuse des conversations synthétiques."
+    }
+  ],
+  "fonctions": {
+    "extract": {
+      "nom": "Extraction du CV",
+      "module": "LLM-FT-Extract",
+      "offre": false,
+      "sources": [
+        {
+          "source": "MS",
+          "page": 9,
+          "texte": "LLM-FT-Extract CV → structured JSON (CV-Schema)"
+        },
+        {
+          "source": "MS",
+          "page": 10,
+          "texte": "The model parses text into a JSONSchema-compliant object."
+        },
+        {
+          "source": "HF_README",
+          "texte": "cv — Candidate resume (structured JSON after LLM-FT-Extract)"
+        }
+      ],
+      "entree": [
+        {
+          "bloc": "CV_DATA",
+          "contenu": "texte du CV extrait, normalisé et désidentifié",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 9,
+              "texte": "LLM-FT-Extract CV → structured JSON (CV-Schema)"
+            }
+          ],
+          "choix": "texte brut du CV désidentifié, tel qu'il sort de la préparation locale"
+        },
+        {
+          "bloc": "JOB_OFFER",
+          "contenu": "aucun",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 9,
+              "texte": "LLM-FT-Extract CV → structured JSON (CV-Schema)"
+            }
+          ],
+          "choix": null
+        }
+      ],
+      "reponse": {
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "experiences",
+            "skills",
+            "total_experience_years",
+            "risk_flags",
+            "temporal_analysis_complete"
+          ],
+          "properties": {
+            "experiences": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "company",
+                  "start",
+                  "end",
+                  "duration_months",
+                  "missions",
+                  "date_precision",
+                  "date_text"
+                ],
+                "properties": {
+                  "title": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "company": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}(?:-\\d{2})?$"
+                  },
+                  "end": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "pattern": "^\\d{4}(?:-\\d{2})?$"
+                  },
+                  "duration_months": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "missions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "date_precision": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "properties": {
+                      "start": {
+                        "type": "string",
+                        "enum": [
+                          "month",
+                          "year",
+                          "unknown",
+                          "partial"
+                        ]
+                      },
+                      "end": {
+                        "type": "string",
+                        "enum": [
+                          "month",
+                          "year",
+                          "ongoing",
+                          "unknown",
+                          "partial"
+                        ]
+                      }
+                    }
+                  },
+                  "date_text": {
+                    "type": "object",
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "start": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "end": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "education": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "degree"
+                ],
+                "properties": {
+                  "degree": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "institution": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "year_end": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "rncp_level": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 1,
+                    "maximum": 8
+                  },
+                  "duration_months": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "skills": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "technical"
+              ],
+              "properties": {
+                "technical": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "soft": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "languages": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "total_experience_years": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "risk_flags": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(CHRONOLOGICAL_OVERLAP|EMPLOYMENT_GAP|INFEASIBLE_DURATION|CREDENTIAL_ANOMALY): \\S"
+              }
+            },
+            "cv_free_text": {
+              "type": "string"
+            },
+            "temporal_analysis_complete": {
+              "type": "boolean"
+            }
+          }
+        },
+        "champs": [
+          {
+            "chemin": "experiences",
+            "role": "expériences professionnelles",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.cv.required",
+                "contient": "experiences"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "experiences[].title",
+            "role": "intitulé du poste",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences[*].title"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "experiences[].company",
+            "role": "employeur, pseudonymisé",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences[*].company"
+              },
+              {
+                "source": "HF_GUIDE",
+                "texte": "`company` → `[COMPANY_X]`"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "experiences[].start",
+            "role": "début, AAAA-MM",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences[*].start"
+              }
+            ],
+            "choix": "forme AAAA-MM, celle des 15 exemples"
+          },
+          {
+            "chemin": "experiences[].end",
+            "role": "fin, AAAA-MM, ou null pour un poste en cours",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences[*].end"
+              }
+            ],
+            "choix": "null admis pour un poste en cours ; aucun exemple compagnon n'en montre"
+          },
+          {
+            "chemin": "experiences[].duration_months",
+            "role": "durée en mois",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences[*].duration_months"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "experiences[].missions",
+            "role": "missions, en phrases du CV",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.experiences[*].missions"
+              },
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "an exact JSON path (e.g., experiences[2].missions[0])"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "education",
+            "role": "formation",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.education"
+              }
+            ],
+            "choix": "facultatif : 5 exemples compagnon sur 15 en ont"
+          },
+          {
+            "chemin": "education[].degree",
+            "role": "diplôme",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.education[*].degree"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "education[].institution",
+            "role": "établissement, pseudonymisé",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.education[*].institution"
+              },
+              {
+                "source": "HF_GUIDE",
+                "texte": "`university` → `[UNIV_XXX]`"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "education[].year_end",
+            "role": "année de fin",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.education[*].year_end"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "education[].rncp_level",
+            "role": "niveau RNCP",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.education[*].rncp_level"
+              }
+            ],
+            "choix": "entier de 1 à 8, ou null"
+          },
+          {
+            "chemin": "education[].duration_months",
+            "role": "durée en mois",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.education[*].duration_months"
+              }
+            ],
+            "choix": "facultatif ; un seul exemple en a"
+          },
+          {
+            "chemin": "skills",
+            "role": "compétences",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.cv.required",
+                "contient": "skills"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.skills"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "skills.technical",
+            "role": "compétences techniques",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.skills.technical"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "skills.soft",
+            "role": "compétences transversales",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.skills.soft"
+              }
+            ],
+            "choix": "facultatif"
+          },
+          {
+            "chemin": "skills.languages",
+            "role": "langues",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.skills.languages"
+              }
+            ],
+            "choix": "facultatif"
+          },
+          {
+            "chemin": "total_experience_years",
+            "role": "expérience totale en années",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.cv.required",
+                "contient": "total_experience_years"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.total_experience_years"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "risk_flags",
+            "role": "anomalies temporelles signalées",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.cv.required",
+                "contient": "risk_flags"
+              },
+              {
+                "source": "MS",
+                "page": 10,
+                "texte": "These risk_flags are passed to the re-ranker for targeted probing."
+              },
+              {
+                "source": "MS",
+                "page": 10,
+                "texte": "(i) chronological overlaps (between full-time roles)"
+              },
+              {
+                "source": "MS",
+                "page": 10,
+                "texte": "(iii) infeasible durations (e.g., professional roles held before age 16)"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.risk_flags"
+              }
+            ],
+            "choix": "forme « CODE: explication » ; codes CHRONOLOGICAL_OVERLAP, EMPLOYMENT_GAP et CREDENTIAL_ANOMALY, ceux des exemples compagnon, et INFEASIBLE_DURATION pour le cas (iii) du manuscrit"
+          },
+          {
+            "chemin": "cv_free_text",
+            "role": "affirmations libres non structurées",
+            "sources": [
+              {
+                "source": "HF_ANNOT",
+                "champ": "cv.cv_free_text"
+              }
+            ],
+            "choix": "facultatif ; 2 exemples compagnon en ont"
+          }
+        ]
+      },
+      "exclus": [
+        {
+          "champ": "id",
+          "sources": [
+            {
+              "source": "HF_SCHEMA",
+              "chemin": "properties.cv.required",
+              "contient": "id"
+            }
+          ],
+          "raison": "identifiant attribué par la chaîne, pas tiré du texte : l'apprendre pousserait le modèle à en inventer"
+        },
+        {
+          "champ": "ocr_applied, ocr_config, ocr_coverage_pct",
+          "sources": [
+            {
+              "source": "HF_ANNOT",
+              "champ": "cv.ocr_applied"
+            }
+          ],
+          "raison": "métadonnées de la chaîne d'extraction, pas une sortie du modèle"
+        }
+      ],
+      "coherence": [
+        "la réponse suit le schéma ; les missions et intitulés non retrouvés mot pour mot dans le texte du CV sont signalés en avertissement, sans refus (l'extraction peut normaliser)"
+      ]
+    },
+    "mh": {
+      "nom": "Critères obligatoires",
+      "module": "LLM-FT-MH",
+      "offre": true,
+      "sources": [
+        {
+          "source": "MS",
+          "page": 9,
+          "texte": "LLM-FT-MH (Must-have) Must-have validation → Boolean + evidence"
+        },
+        {
+          "source": "MS",
+          "page": 10,
+          "texte": "binary eliminatory filtering based on must-have criteria extracted from the offer"
+        },
+        {
+          "source": "MS",
+          "page": 10,
+          "texte": "evaluates whether all must-have criteria are semantically satisfied"
+        },
+        {
+          "source": "MS",
+          "page": 11,
+          "texte": "are subject to hard exclusion and do not proceed to subsequent scoring stages"
+        }
+      ],
+      "entree": [
+        {
+          "bloc": "CV_DATA",
+          "contenu": "JSON certifié du CV (schéma de la réponse Extract), clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 12,
+              "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+            }
+          ],
+          "choix": "même représentation que pour le reclassement ; le manuscrit ne dit pas ce que reçoit MH"
+        },
+        {
+          "bloc": "JOB_OFFER",
+          "contenu": "JSON de l'offre enrichie, clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 12,
+              "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+            },
+            {
+              "source": "HF_SCHEMA",
+              "chemin": "properties.offer.required",
+              "contient": "must_have"
+            }
+          ],
+          "choix": "même représentation que pour le reclassement"
+        }
+      ],
+      "reponse": {
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "must_have",
+            "phi"
+          ],
+          "properties": {
+            "must_have": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "criterion",
+                  "satisfied",
+                  "evidence"
+                ],
+                "properties": {
+                  "criterion": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "satisfied": {
+                    "type": "boolean"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "json_path",
+                        "verbatim"
+                      ],
+                      "properties": {
+                        "json_path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "verbatim": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "json_path",
+                            "quote",
+                            "section"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "phi": {
+              "type": "integer",
+              "enum": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        "champs": [
+          {
+            "chemin": "must_have",
+            "role": "un verdict par critère obligatoire de l'offre",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.offer.required",
+                "contient": "must_have"
+              },
+              {
+                "source": "MS",
+                "page": 10,
+                "texte": "binary eliminatory filtering based on must-have criteria extracted from the offer"
+              }
+            ],
+            "choix": "mêmes critères, dans le même ordre que l'offre"
+          },
+          {
+            "chemin": "must_have[].criterion",
+            "role": "libellé du critère, repris de l'offre",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.offer.properties.must_have.items.required",
+                "contient": "criterion"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "must_have[].satisfied",
+            "role": "critère satisfait ou non",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 9,
+                "texte": "LLM-FT-MH (Must-have) Must-have validation → Boolean + evidence"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "must_have[].evidence",
+            "role": "preuves du verdict",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 9,
+                "texte": "LLM-FT-MH (Must-have) Must-have validation → Boolean + evidence"
+              }
+            ],
+            "choix": "au moins une preuve pour un critère satisfait ; forme {json_path, verbatim}, celle de la carte des preuves sans assertion ni section"
+          },
+          {
+            "chemin": "must_have[].evidence[].json_path",
+            "role": "chemin dans le JSON du CV",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "an exact JSON path (e.g., experiences[2].missions[0])"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "must_have[].evidence[].verbatim",
+            "role": "extrait littéral",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "a boundary constraint ensuring that the verbatim span remains within a defined length range of 8 to 240 characters"
+              }
+            ],
+            "choix": "8 à 240 caractères, présent dans la valeur désignée par le chemin"
+          },
+          {
+            "chemin": "must_have[].evidence[].type",
+            "role": "type de preuve",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "each linked to a specific proof type"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "Three evidence types are supported"
+              }
+            ],
+            "choix": "facultatif (v1.2) : json_path, quote ou section ; la v4 n'écrit pas ce champ, toutes ses preuves portant à la fois un chemin et un extrait"
+          },
+          {
+            "chemin": "phi",
+            "role": "verdict d'ensemble : 1 si tous les critères sont satisfaits",
+            "sources": [
+              {
+                "source": "HF_GUIDE",
+                "texte": "| `phi_gt` | binary 0/1 | Does candidate meet ALL must-have criteria? |"
+              },
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.layer1.oneOf[0].required",
+                "contient": "phi"
+              },
+              {
+                "source": "MS",
+                "page": 11,
+                "texte": "are subject to hard exclusion and do not proceed to subsequent scoring stages"
+              }
+            ],
+            "choix": null
+          }
+        ]
+      },
+      "exclus": [
+        {
+          "champ": "sm_scores",
+          "sources": [
+            {
+              "source": "HF_ANNOT",
+              "champ": "layer1.sm_scores"
+            },
+            {
+              "source": "MS",
+              "page": 11,
+              "texte": "It combines exact keyword matching, assigned a weight of 0.4"
+            }
+          ],
+          "raison": "le manuscrit calcule s_m par une formule hybride (mots-clés, synonymes ROME, similarité MiniLM), pas par le modèle"
+        }
+      ],
+      "coherence": [
+        "mêmes critères, dans le même ordre, que l'offre en entrée",
+        "phi vaut 1 si et seulement si tous les critères sont satisfaits",
+        "un critère satisfait porte au moins une preuve",
+        "chaque preuve désigne un chemin existant du JSON du CV, et son extrait (8 à 240 caractères) figure dans la valeur à ce chemin, après NFKC"
+      ]
+    },
+    "nh": {
+      "nom": "Critères souhaités",
+      "module": "LLM-FT-NH",
+      "offre": true,
+      "sources": [
+        {
+          "source": "MS",
+          "page": 9,
+          "texte": "Nice-have scoring → [0,1] + evidence"
+        },
+        {
+          "source": "MS",
+          "page": 12,
+          "texte": "nice_have_missing"
+        },
+        {
+          "source": "MS",
+          "page": 12,
+          "texte": "gaps remain non-eliminatory"
+        }
+      ],
+      "entree": [
+        {
+          "bloc": "CV_DATA",
+          "contenu": "JSON certifié du CV, clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 12,
+              "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+            }
+          ],
+          "choix": "même représentation que pour le reclassement"
+        },
+        {
+          "bloc": "JOB_OFFER",
+          "contenu": "JSON de l'offre enrichie, clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 12,
+              "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+            },
+            {
+              "source": "HF_SCHEMA",
+              "chemin": "properties.offer.properties.nice_to_have.items.required",
+              "contient": "criterion"
+            }
+          ],
+          "choix": "même représentation que pour le reclassement"
+        }
+      ],
+      "reponse": {
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nice_to_have",
+            "n_gaps"
+          ],
+          "properties": {
+            "nice_to_have": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "criterion",
+                  "score",
+                  "missing",
+                  "evidence"
+                ],
+                "properties": {
+                  "criterion": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "score": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "missing": {
+                    "type": "boolean"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "json_path",
+                        "verbatim"
+                      ],
+                      "properties": {
+                        "json_path": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "verbatim": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "json_path",
+                            "quote",
+                            "section"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "n_gaps": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "champs": [
+          {
+            "chemin": "nice_to_have",
+            "role": "une note par critère souhaité de l'offre",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.offer.properties.nice_to_have.items.required",
+                "contient": "criterion"
+              }
+            ],
+            "choix": "mêmes critères, dans le même ordre que l'offre"
+          },
+          {
+            "chemin": "nice_to_have[].criterion",
+            "role": "libellé du critère, repris de l'offre",
+            "sources": [
+              {
+                "source": "HF_SCHEMA",
+                "chemin": "properties.offer.properties.nice_to_have.items.required",
+                "contient": "criterion"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "nice_to_have[].score",
+            "role": "note de 0 à 1",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 9,
+                "texte": "Nice-have scoring → [0,1] + evidence"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "nice_to_have[].missing",
+            "role": "critère manquant",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "nice_have_missing"
+              }
+            ],
+            "choix": "déclaré par l'auteur de la réponse ; aucun seuil sur la note n'est imposé, faute de source"
+          },
+          {
+            "chemin": "nice_to_have[].evidence",
+            "role": "preuves",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 9,
+                "texte": "Nice-have scoring → [0,1] + evidence"
+              }
+            ],
+            "choix": "au moins une preuve pour un critère non manquant ; forme {json_path, verbatim}"
+          },
+          {
+            "chemin": "nice_to_have[].evidence[].json_path",
+            "role": "chemin dans le JSON du CV",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "an exact JSON path (e.g., experiences[2].missions[0])"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "nice_to_have[].evidence[].verbatim",
+            "role": "extrait littéral",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "a boundary constraint ensuring that the verbatim span remains within a defined length range of 8 to 240 characters"
+              }
+            ],
+            "choix": "8 à 240 caractères, présent dans la valeur désignée par le chemin"
+          },
+          {
+            "chemin": "nice_to_have[].evidence[].type",
+            "role": "type de preuve",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "each linked to a specific proof type"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "Three evidence types are supported"
+              }
+            ],
+            "choix": "facultatif (v1.2) : json_path, quote ou section ; la v4 n'écrit pas ce champ, toutes ses preuves portant à la fois un chemin et un extrait"
+          },
+          {
+            "chemin": "n_gaps",
+            "role": "nombre de critères souhaités manquants",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "nice_have_missing"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "layer2.n_gaps"
+              }
+            ],
+            "choix": null
+          }
+        ]
+      },
+      "exclus": [
+        {
+          "champ": "S_base, S_star, B_exp",
+          "sources": [
+            {
+              "source": "HF_ANNOT",
+              "champ": "layer2.S_base"
+            }
+          ],
+          "raison": "scores calculés par la couche 2 (équations 4 à 7), pas par le modèle"
+        }
+      ],
+      "coherence": [
+        "mêmes critères, dans le même ordre, que l'offre en entrée",
+        "n_gaps est le nombre de critères marqués manquants",
+        "un critère non manquant porte au moins une preuve",
+        "chaque preuve est ancrée comme pour MH"
+      ]
+    },
+    "rerank": {
+      "nom": "Reclassement raisonné",
+      "module": "LLM-FT-Rerank",
+      "offre": true,
+      "sources": [
+        {
+          "source": "MS",
+          "page": 9,
+          "texte": "Sectional CoT → Full reasoning"
+        },
+        {
+          "source": "MS",
+          "page": 12,
+          "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+        },
+        {
+          "source": "MS",
+          "page": 12,
+          "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+        },
+        {
+          "source": "MS",
+          "page": 12,
+          "texte": "enforcing a constrained JSON schema that requires a mandatory Evidence Map"
+        },
+        {
+          "source": "MS",
+          "page": 12,
+          "texte": "with a max_token limit of 2048"
+        },
+        {
+          "source": "HF_README",
+          "texte": "Sectional CoT: Technical→Experience→Trajectory→Soft→Inconsistencies"
+        }
+      ],
+      "entree": [
+        {
+          "bloc": "CV_DATA",
+          "contenu": "JSON certifié du CV, clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 12,
+              "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+            }
+          ],
+          "choix": null
+        },
+        {
+          "bloc": "JOB_OFFER",
+          "contenu": "JSON de l'offre enrichie, clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 12,
+              "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+            }
+          ],
+          "choix": "l'enrichissement de l'offre est dans synonymes_declares ; rome_code est attendu quand un référentiel ROME sera acquis, nul sinon (v1.2, D3)"
+        }
+      ],
+      "reponse": {
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reasoning",
+            "evidence_map",
+            "r"
+          ],
+          "properties": {
+            "reasoning": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "technical_skills",
+                "experience",
+                "career_trajectory",
+                "latent_competencies",
+                "inconsistencies"
+              ],
+              "properties": {
+                "technical_skills": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "experience": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "career_trajectory": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "latent_competencies": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "inconsistencies": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "evidence_map": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "claim",
+                  "json_path",
+                  "verbatim",
+                  "section"
+                ],
+                "properties": {
+                  "claim": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "json_path": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "verbatim": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "section": {
+                    "type": "string",
+                    "enum": [
+                      "technical_skills",
+                      "experience",
+                      "career_trajectory",
+                      "latent_competencies",
+                      "inconsistencies"
+                    ]
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "json_path",
+                      "quote",
+                      "section"
+                    ]
+                  }
+                }
+              }
+            },
+            "r": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "champs": [
+          {
+            "chemin": "reasoning",
+            "role": "raisonnement par sections, dans l'ordre du manuscrit",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+              },
+              {
+                "source": "MS",
+                "page": 9,
+                "texte": "Sectional CoT → Full reasoning"
+              }
+            ],
+            "choix": "un texte par section ; noms de clés anglais tirés de la phrase du manuscrit ; le raisonnement précède la carte des preuves et la note"
+          },
+          {
+            "chemin": "reasoning.technical_skills",
+            "role": "compétences techniques",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "reasoning.experience",
+            "role": "expérience",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "reasoning.career_trajectory",
+            "role": "trajectoire",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "reasoning.latent_competencies",
+            "role": "compétences latentes",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+              },
+              {
+                "source": "HF_README",
+                "texte": "Sectional CoT: Technical→Experience→Trajectory→Soft→Inconsistencies"
+              }
+            ],
+            "choix": "le README dit « Soft » à cette place ; on suit le manuscrit"
+          },
+          {
+            "chemin": "reasoning.inconsistencies",
+            "role": "incohérences relevées",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "sequencing from technical skills and experience to career trajectory, latent professional competencies, and identified inconsistencies"
+              },
+              {
+                "source": "MS",
+                "page": 10,
+                "texte": "These risk_flags are passed to the re-ranker for targeted probing."
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "evidence_map",
+            "role": "carte des preuves, obligatoire",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "enforcing a constrained JSON schema that requires a mandatory Evidence Map"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              },
+              {
+                "source": "HF_README",
+                "texte": "Evidence Map: {claim, json_path, verbatim, section} per assertion"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "evidence_map[].claim",
+            "role": "assertion",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "layer3.evidence_map[*].claim"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "evidence_map[].json_path",
+            "role": "chemin dans le JSON du CV",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              },
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "an exact JSON path (e.g., experiences[2].missions[0])"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "layer3.evidence_map[*].json_path"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "evidence_map[].verbatim",
+            "role": "extrait littéral",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "a boundary constraint ensuring that the verbatim span remains within a defined length range of 8 to 240 characters"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "layer3.evidence_map[*].verbatim"
+              }
+            ],
+            "choix": "présent dans la valeur désignée par le chemin, puisque le modèle ne reçoit que le JSON"
+          },
+          {
+            "chemin": "evidence_map[].section",
+            "role": "section du raisonnement",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "{claim, json_path, verbatim, section}"
+              }
+            ],
+            "choix": "une des cinq clés du raisonnement ; aucun exemple compagnon ne porte ce champ"
+          },
+          {
+            "chemin": "evidence_map[].type",
+            "role": "type de preuve",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "each linked to a specific proof type"
+              },
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "Three evidence types are supported"
+              }
+            ],
+            "choix": "facultatif (v1.2) : json_path, quote ou section ; la v4 n'écrit pas ce champ, toutes ses preuves portant à la fois un chemin et un extrait"
+          },
+          {
+            "chemin": "r",
+            "role": "note affinée de 0 à 1",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 12,
+                "texte": "An ordinal refined score"
+              },
+              {
+                "source": "HF_ANNOT",
+                "champ": "layer3.r_C"
+              }
+            ],
+            "choix": "nom court r ; vient après le raisonnement et la carte"
+          }
+        ]
+      },
+      "exclus": [
+        {
+          "champ": "S_final",
+          "sources": [
+            {
+              "source": "HF_ANNOT",
+              "champ": "layer3.S_final"
+            }
+          ],
+          "raison": "fusion calculée par l'équation 8, pas par le modèle"
+        },
+        {
+          "champ": "evidence_map[].verified, dropped, reason, impact",
+          "sources": [
+            {
+              "source": "HF_ANNOT",
+              "champ": "layer3.evidence_map[*].verified"
+            }
+          ],
+          "raison": "posés par le vérificateur après génération, pas par le modèle qui reclasse"
+        },
+        {
+          "champ": "interview_probes, temporal_inconsistency_probes",
+          "sources": [
+            {
+              "source": "HF_ANNOT",
+              "champ": "layer3.interview_probes"
+            },
+            {
+              "source": "HF_README",
+              "texte": "reused through six prompt-routed roles: `Extract`, `MH`, `NH`, `Rerank`, `Interview`, and `Verify`"
+            }
+          ],
+          "raison": "relèvent du rôle Interview du README, absent du manuscrit"
+        }
+      ],
+      "coherence": [
+        "chaque entrée de la carte désigne un chemin existant du JSON du CV, et son extrait (8 à 240 caractères) figure dans la valeur à ce chemin, après NFKC",
+        "la longueur de la réponse (au plus 2 048 jetons au service) se contrôle avec le tokenizer, au lancement ; ce validateur ne compte pas les jetons"
+      ]
+    },
+    "verify": {
+      "nom": "Vérification des preuves",
+      "module": "LLM-FT-Verify",
+      "offre": false,
+      "sources": [
+        {
+          "source": "MS",
+          "page": 9,
+          "texte": "LLM-FT-Verify Evidence-Map check → Verification"
+        },
+        {
+          "source": "MS",
+          "page": 13,
+          "texte": "The module outputs a validation tuple { ok, offset, reason}"
+        },
+        {
+          "source": "MS",
+          "page": 13,
+          "texte": "operates as a pure-function component without LLM involvement"
+        },
+        {
+          "source": "MS",
+          "page": 13,
+          "texte": "the structural existence of the referenced json_path within the extracted CV JSON object"
+        },
+        {
+          "source": "MS",
+          "page": 13,
+          "texte": "the literal presence of the verbatim string in the original extracted text after NFKC normalization"
+        },
+        {
+          "source": "MS",
+          "page": 13,
+          "texte": "a boundary constraint ensuring that the verbatim span remains within a defined length range of 8 to 240 characters"
+        }
+      ],
+      "entree": [
+        {
+          "bloc": "CV_DATA",
+          "contenu": "objet JSON {cv_json, texte_source, evidence_map}, clés triées",
+          "sources": [
+            {
+              "source": "MS",
+              "page": 13,
+              "texte": "the structural existence of the referenced json_path within the extracted CV JSON object"
+            },
+            {
+              "source": "MS",
+              "page": 13,
+              "texte": "the literal presence of the verbatim string in the original extracted text after NFKC normalization"
+            }
+          ],
+          "choix": "le JSON du CV, le texte extrait et la carte à vérifier sont des données : ils restent dans le bloc CV_DATA, hors des consignes"
+        },
+        {
+          "bloc": "JOB_OFFER",
+          "contenu": "aucun",
+          "sources": [],
+          "choix": "la vérification ne dépend pas de l'offre"
+        }
+      ],
+      "reponse": {
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verifications"
+          ],
+          "properties": {
+            "verifications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ok",
+                  "offset",
+                  "reason"
+                ],
+                "properties": {
+                  "ok": {
+                    "type": "boolean"
+                  },
+                  "offset": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      null,
+                      "json_path_absent",
+                      "verbatim_absent",
+                      "longueur_hors_bornes",
+                      "verbatim_absent_du_texte"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "champs": [
+          {
+            "chemin": "verifications",
+            "role": "un résultat par entrée de la carte, dans le même ordre",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "The module outputs a validation tuple { ok, offset, reason}"
+              }
+            ],
+            "choix": "une liste, une entrée par assertion à vérifier"
+          },
+          {
+            "chemin": "verifications[].ok",
+            "role": "assertion conservée ou écartée",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "The module outputs a validation tuple { ok, offset, reason}"
+              }
+            ],
+            "choix": null
+          },
+          {
+            "chemin": "verifications[].offset",
+            "role": "position de l'extrait",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "The module outputs a validation tuple { ok, offset, reason}"
+              }
+            ],
+            "choix": "position dans le texte extrait normalisé NFKC ; null si l'assertion est écartée"
+          },
+          {
+            "chemin": "verifications[].reason",
+            "role": "motif du rejet",
+            "sources": [
+              {
+                "source": "MS",
+                "page": 13,
+                "texte": "The module outputs a validation tuple { ok, offset, reason}"
+              }
+            ],
+            "choix": "null si conservée ; sinon json_path_absent, verbatim_absent, longueur_hors_bornes ou verbatim_absent_du_texte, testés dans cet ordre"
+          }
+        ]
+      },
+      "exclus": [],
+      "coherence": [
+        "autant de résultats que d'entrées à vérifier",
+        "chaque résultat est exactement celui du contrôle déterministe de la section 4.3 (chemin, longueur de 8 à 240, présence après NFKC) : une réponse fournie qui s'en écarte est refusée"
+      ]
+    }
+  },
+  "entrees": {
+    "cv": {
+      "role": "un document CV, avec son groupe de découpage",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cv_id",
+          "groupe_cv",
+          "fictif",
+          "texte"
+        ],
+        "properties": {
+          "cv_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "groupe_cv": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fictif": {
+            "type": "boolean"
+          },
+          "texte": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cv_json": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "cv_json_provenance": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "notes": "cv_json est le JSON certifié du CV, au schéma de la réponse Extract, exigé pour MH, NH, Rerank et Verify, avec sa propre provenance"
+    },
+    "offre": {
+      "role": "une offre enrichie et sa mission",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "offer_id",
+          "mission_id",
+          "fictif",
+          "offre_json"
+        ],
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mission_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fictif": {
+            "type": "boolean"
+          },
+          "offre_json": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "must_have",
+              "nice_to_have"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rome_code": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z]\\d{4}$"
+              },
+              "must_have": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "criterion",
+                    "type"
+                  ],
+                  "properties": {
+                    "criterion": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "nice_to_have": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "criterion"
+                  ],
+                  "properties": {
+                    "criterion": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "seniority_target": {
+                "type": "string"
+              },
+              "synonymes_declares": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          },
+          "provenance": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "notes": "le schéma de l'offre reprend le jeu compagnon, sans identifiant ni seuil τ, qui relèvent de la chaîne ; v1.2 : rome_code facultatif, nul tant qu'aucun référentiel ROME n'est acquis (D3) ; synonymes_declares porte l'enrichissement de l'offre (terme canonique -> synonymes déclarés) ; le type des critères souhaités est admis"
+    },
+    "gabarit": {
+      "role": "une consigne propre à une fonction et à un jeu",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "template_id",
+          "fonction",
+          "systeme",
+          "utilisateur",
+          "fictif"
+        ],
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fonction": {
+            "type": "string",
+            "enum": [
+              "extract",
+              "mh",
+              "nh",
+              "rerank",
+              "verify"
+            ]
+          },
+          "systeme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "utilisateur": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fictif": {
+            "type": "boolean"
+          },
+          "provenance": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "notes": "le message utilisateur contient une fois {{CV_DATA}}, et une fois {{JOB_OFFER}} si la fonction a une offre ; aucune balise de bloc"
+    },
+    "reponse": {
+      "role": "une réponse supervisée fournie, jamais générée ici",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reponse_id",
+          "fonction",
+          "cv_id",
+          "offer_id",
+          "template_id",
+          "reponse",
+          "provenance",
+          "fictif"
+        ],
+        "properties": {
+          "reponse_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fonction": {
+            "type": "string",
+            "enum": [
+              "extract",
+              "mh",
+              "nh",
+              "rerank",
+              "verify"
+            ]
+          },
+          "cv_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offer_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "template_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reponse": {
+            "type": "object"
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "fictif": {
+            "type": "boolean"
+          },
+          "entree": {
+            "type": [
+              "object",
+              "null"
+            ]
+          }
+        }
+      },
+      "notes": "pour Verify, entree.evidence_map porte la carte à vérifier"
+    },
+    "decoupage": {
+      "role": "découpage déjà proposé, au niveau des CV (format de preparation_ft/preparer_ft.py)",
+      "schema": {
+        "type": "object",
+        "required": [
+          "doc_id",
+          "grappe",
+          "jeu_propose",
+          "statut"
+        ],
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grappe": {
+            "type": "string",
+            "minLength": 1
+          },
+          "jeu_propose": {
+            "type": "string",
+            "enum": [
+              "train",
+              "validation",
+              "test"
+            ]
+          },
+          "statut": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "notes": "Découpage préparatoire utilisé pour les liens de groupe; les anciens jeux proposés ne sont pas repris comme splits finaux. Le plan réel par hachage est fixé indépendamment des étiquettes et conserve groupes et familles d’offres."
+    }
+  },
+  "points_ouverts": [
+    {
+      "id": "REAL_LIMITS",
+      "constat": "Absence de gold humain indépendant, d’annonce originale, de candidature CV-offre observée et de révision exacte exposée pour l’enseignant Codex. Usage sous instruction utilisateur et accords déclarés, portée documentaire non certifiée."
+    }
+  ],
+  "ecarts_releves": [
+    {
+      "id": "REAL_SCOPE_CHANGE",
+      "constat": "Nouvelle distillation exploratoire supervisée par IA, pas reproduction stricte du corpus historique ni validation des échecsV4.3. Dates/titres/diplômes inconnus conservés, consignes réelles partagées, Rerank enseignant distinct du score de règlesV4.4."
+    }
+  ],
+  "base_specification_sha256": "e8ccf337fb042e21291198fb31e81b2a6b42bc0131f3c951242a70ef89d850eb",
+  "regle_precision_reelle": {
+    "year_only": "YYYY unchanged, no month imputation",
+    "unknown": "null, not ongoing",
+    "ongoing": "end=null with date_precision.end=ongoing only if explicit",
+    "duration": "null unless exact month endpoints or explicit ongoing reference2026-11",
+    "total": "null if any experience has incomplete month endpoints",
+    "risk_flags": "not calculated from incomplete timeline; an empty list with temporal_analysis_complete=false is not an assessment of anomaly absence",
+    "source_labels": "machine annotations, not human ground truth",
+    "compatibility": "legacy6000 remains specification1.2; source-aware validation/evaluation required",
+    "unparseable_partial": "Canonical date null, literal date_text retained only if anchored; no inferred year or month",
+    "unknown_title_degree": "title/degree null when not explicitly attributable; never copy a global CV headline to each employer or infer degree/title from tasks"
+  },
+  "contract_id": "1.3-real-partial-dates",
+  "historique_importe_1_2": {
+    "note": "Contexte historique conservé, ne décrit pas les décisions opérationnelles de cette fusion réelle exploratoire. Le fichier1.2 original reste intact.",
+    "ligne": [
+      {
+        "chemin": "pair_id",
+        "role": "identifiant de la ligne",
+        "sources": [
+          {
+            "source": "PROTOCOLE_PY",
+            "texte": "non-empty unique pair_id across the three splits"
+          }
+        ],
+        "choix": "« fonction:identifiant de la réponse fournie » : une ligne par réponse, jamais de combinaison inventée"
+      },
+      {
+        "chemin": "candidate_id",
+        "role": "groupe du CV, pour la séparation des jeux",
+        "sources": [
+          {
+            "source": "SPLITS_PY",
+            "texte": "GROUP_KEYS = (\"candidate_id\", \"offer_id\", \"mission_id\", \"template_id\")"
+          },
+          {
+            "source": "PROTOCOLE_MD",
+            "texte": "Les CV, les offres, les missions et les gabarits sont différents d'un jeu à l'autre."
+          }
+        ],
+        "choix": "la grappe du découpage proposé (copies et quasi-doublons d'un même CV), reprise telle quelle ; jamais une famille d'inclusion"
+      },
+      {
+        "chemin": "cv_id",
+        "role": "document CV d'origine",
+        "sources": [],
+        "choix": "le pseudonyme du document dans le découpage proposé (champ doc_id)"
+      },
+      {
+        "chemin": "offer_id",
+        "role": "offre, pour la séparation des jeux",
+        "sources": [
+          {
+            "source": "SPLITS_PY",
+            "texte": "GROUP_KEYS = (\"candidate_id\", \"offer_id\", \"mission_id\", \"template_id\")"
+          }
+        ],
+        "choix": "pour les fonctions sans offre (Extract, Verify) : « sans_offre:<cv_id> », propre à un CV, donc à un seul jeu ; entre les jeux, les textes d'offres ne peuvent être identiques, quasi identiques ou inclus l'un dans l'autre"
+      },
+      {
+        "chemin": "mission_id",
+        "role": "mission de recrutement, pour la séparation des jeux",
+        "sources": [
+          {
+            "source": "SPLITS_PY",
+            "texte": "GROUP_KEYS = (\"candidate_id\", \"offer_id\", \"mission_id\", \"template_id\")"
+          },
+          {
+            "source": "MATRICE",
+            "ligne": "E4"
+          }
+        ],
+        "choix": "la mission déclarée par l'enregistrement de l'offre ; « sans_mission:<cv_id> » sans offre"
+      },
+      {
+        "chemin": "template_id",
+        "role": "consigne (gabarit d'invite), pour la séparation des jeux",
+        "sources": [
+          {
+            "source": "SPLITS_PY",
+            "texte": "GROUP_KEYS = (\"candidate_id\", \"offer_id\", \"mission_id\", \"template_id\")"
+          },
+          {
+            "source": "PROTOCOLE_MD",
+            "texte": "Les CV, les offres, les missions et les gabarits sont différents d'un jeu à l'autre."
+          },
+          {
+            "source": "MATRICE",
+            "ligne": "O13"
+          }
+        ],
+        "choix": "le gabarit d'invite déclaré par la réponse fournie, propre à une fonction et à un jeu ; le gabarit de conversation de Meta reste unique (ligne O13) ; deux gabarits de jeux différents ne peuvent être de la même famille (même texte aux noms de jeux et nombres près) ni quasi identiques : le contrôle porte sur le contenu, pas sur l'identifiant"
+      },
+      {
+        "chemin": "cv_text",
+        "role": "contenu exact du bloc CV_DATA",
+        "sources": [
+          {
+            "source": "PROTOCOLE_PY",
+            "texte": "the user message holds exactly one <CV_DATA>…</CV_DATA> block whose content equals cv_text, and one <JOB_OFFER>…</JOB_OFFER> block equal to offer_text when the row declares one, none otherwise"
+          }
+        ],
+        "choix": "selon la fonction : texte du CV pour Extract ; JSON certifié du CV pour MH, NH et Rerank ; objet JSON {cv_json, texte_source, evidence_map} pour Verify"
+      },
+      {
+        "chemin": "offer_text",
+        "role": "contenu exact du bloc JOB_OFFER",
+        "sources": [
+          {
+            "source": "PROTOCOLE_PY",
+            "texte": "the user message holds exactly one <CV_DATA>…</CV_DATA> block whose content equals cv_text, and one <JOB_OFFER>…</JOB_OFFER> block equal to offer_text when the row declares one, none otherwise"
+          },
+          {
+            "source": "MS",
+            "page": 12,
+            "texte": "The LLM FT receives exclusively the certified JSON representation of the candidate and the enriched offer."
+          }
+        ],
+        "choix": "JSON de l'offre enrichie, clés triées, pour MH, NH et Rerank ; absent pour Extract et Verify"
+      },
+      {
+        "chemin": "messages",
+        "role": "consigne système, message utilisateur, réponse",
+        "sources": [
+          {
+            "source": "PROTOCOLE_PY",
+            "texte": "messages [system?, user, assistant]"
+          },
+          {
+            "source": "MS",
+            "page": 10,
+            "texte": "These roles are dynamically routed via a dedicated system prompt architecture and validated JSON schemas"
+          }
+        ],
+        "choix": "consigne système obligatoire (celle du gabarit) ; message utilisateur = gabarit dont les marques {{CV_DATA}} et {{JOB_OFFER}} sont remplacées par les blocs ; réponse = la réponse fournie, sérialisée sur une ligne dans l'ordre des champs de la spécification"
+      },
+      {
+        "chemin": "fonction",
+        "role": "fonction de BrainHR-FT",
+        "sources": [
+          {
+            "source": "MS",
+            "page": 10,
+            "texte": "we utilize five distinct functional instances—Extract, MH (Must-Have), NH (Nice-to-Have), Rerank, and Verify"
+          },
+          {
+            "source": "MS",
+            "page": 9,
+            "texte": "Roles of BRAINHR+ modules"
+          }
+        ],
+        "choix": "codes extract, mh, nh, rerank, verify"
+      },
+      {
+        "chemin": "reponse_id",
+        "role": "identifiant de la réponse fournie",
+        "sources": [],
+        "choix": "repris de l'enregistrement de la réponse ; unique dans les trois jeux ; pair_id vaut « fonction:reponse_id »"
+      },
+      {
+        "chemin": "provenance",
+        "role": "origine déclarée de la réponse supervisée",
+        "sources": [],
+        "choix": "obligatoire, et d'un type admis pour le mode : en mode fictif, annotation humaine (annotateurs pseudonymes, consigne), modèle enseignant (modèle, révision, exécution locale ou API externe) ou autre (méthode) ; en mode synthétique, la seule déclaration jeu_synthetique_regles de la source adaptée (source, révision, licence, nature entièrement synthétique, supervision par règles, non humaine) ; le mode réel reste fermé, sans type admis tant que BRAIN n'a pas décidé. Une provenance qui nomme une source synthétique n'est jamais une annotation humaine. Détail et date toujours exigés. Aucune réponse sans provenance"
+      },
+      {
+        "chemin": "fictif",
+        "role": "marque des données d'essai",
+        "sources": [],
+        "choix": "vrai pour toute donnée d'essai ; le texte du CV, l'offre et la consigne portent alors la phrase complète « DONNÉES FICTIVES : aucune personne réelle. », pas seulement un mot. En mode synthétique, la valeur suit la source déclarée"
+      },
+      {
+        "chemin": "specification_sha256",
+        "role": "version de la spécification appliquée",
+        "sources": [],
+        "choix": "empreinte SHA-256 de ce fichier, recopiée sur chaque ligne"
+      }
+    ],
+    "points_ouverts": [
+      {
+        "id": "PO1",
+        "question": "Comment les réponses supervisées seront-elles produites ?",
+        "sources": [
+          {
+            "source": "MATRICE",
+            "ligne": "D1"
+          }
+        ],
+        "constat": "Le manuscrit annonce 5 000 paires. Aucun passage retrouvé dans le texte extrait du manuscrit, ni aucune pièce dans les fichiers examinés, ne dit comment leurs réponses supervisées ont été produites.",
+        "proposition": "Choisir et déclarer une méthode : annotation humaine selon ce schéma, modèle enseignant local, API externe (transfert soumis à autorisation) ou reprise de sorties historiques (distillation à déclarer). Le constructeur exige la provenance sur chaque réponse."
+      },
+      {
+        "id": "PO2",
+        "question": "Faut-il entraîner la fonction Verify ?",
+        "sources": [
+          {
+            "source": "MS",
+            "page": 9,
+            "texte": "LLM-FT-Verify Evidence-Map check → Verification"
+          },
+          {
+            "source": "MS",
+            "page": 13,
+            "texte": "operates as a pure-function component without LLM involvement"
+          }
+        ],
+        "constat": "Le Tableau 1 attribue la vérification à BrainHR-FT ; la section 4.3 la décrit comme un module déterministe, sans modèle.",
+        "proposition": "Garder le vérificateur déterministe comme référence. Si BRAIN entraîne aussi Verify, ses réponses doivent être identiques à ce contrôle, ce que le validateur exige."
+      },
+      {
+        "id": "PO3",
+        "question": "Que produit exactement MH ?",
+        "sources": [
+          {
+            "source": "MS",
+            "page": 9,
+            "texte": "LLM-FT-MH (Must-have) Must-have validation → Boolean + evidence"
+          },
+          {
+            "source": "MS",
+            "page": 11,
+            "texte": "It combines exact keyword matching, assigned a weight of 0.4"
+          }
+        ],
+        "constat": "Le Tableau 1 confie la couche 1 au modèle (booléen et preuves) ; la section 4.2.1 calcule s_m par une formule hybride.",
+        "proposition": "Le modèle donne un verdict par critère et ses preuves ; les scores s_m restent calculés hors du modèle."
+      },
+      {
+        "id": "PO4",
+        "question": "Qu'est-ce qu'un « sample » des 4 250, 500 et 250 ?",
+        "sources": [
+          {
+            "source": "MS",
+            "page": 14,
+            "texte": "partitioned into 4,250 training samples, 500 validation samples, and 250 hold-out test samples"
+          },
+          {
+            "source": "MATRICE",
+            "ligne": "D4"
+          },
+          {
+            "source": "PROTOCOLE_MD",
+            "texte": "En mode entraînement, il impose les tailles 4 250, 500 et 250."
+          }
+        ],
+        "constat": "Une ligne d'entraînement porte une seule fonction. Le manuscrit ne dit pas si une paire CV-offre donne une ligne ou plusieurs ; les brouillons donnent une composition par tâche (36, 32, 12, 8, 8 et 4 %).",
+        "proposition": "Compter en lignes, comme le lanceur, et déclarer la composition par fonction avec les données."
+      },
+      {
+        "id": "PO5",
+        "question": "Le rôle Interview du README fait-il partie de la reproduction ?",
+        "sources": [
+          {
+            "source": "HF_README",
+            "texte": "reused through six prompt-routed roles: `Extract`, `MH`, `NH`, `Rerank`, `Interview`, and `Verify`"
+          },
+          {
+            "source": "MS",
+            "page": 10,
+            "texte": "we utilize five distinct functional instances—Extract, MH (Must-Have), NH (Nice-to-Have), Rerank, and Verify"
+          }
+        ],
+        "constat": "Le README cite six rôles, le manuscrit cinq.",
+        "proposition": "Suivre le manuscrit : cinq fonctions."
+      },
+      {
+        "id": "PO6",
+        "question": "Longueur maximale et masque des labels",
+        "sources": [
+          {
+            "source": "MATRICE",
+            "ligne": "O9"
+          },
+          {
+            "source": "MATRICE",
+            "ligne": "O10"
+          },
+          {
+            "source": "MS",
+            "page": 12,
+            "texte": "with a max_token limit of 2048"
+          }
+        ],
+        "constat": "Aucune source ne fixe la longueur d'entraînement ni le masque ; le reclassement est limité à 2 048 jetons au service.",
+        "proposition": "Décisions du lanceur, à prendre avec les longueurs réelles des paires."
+      }
+    ],
+    "ecarts_releves": [
+      {
+        "id": "EC1",
+        "constat": "Le README du jeu compagnon cite six rôles, dont Interview ; le manuscrit en décrit cinq.",
+        "preuves": [
+          {
+            "source": "HF_README",
+            "texte": "reused through six prompt-routed roles: `Extract`, `MH`, `NH`, `Rerank`, `Interview`, and `Verify`"
+          },
+          {
+            "source": "MS",
+            "page": 10,
+            "texte": "we utilize five distinct functional instances—Extract, MH (Must-Have), NH (Nice-to-Have), Rerank, and Verify"
+          }
+        ]
+      },
+      {
+        "id": "EC2",
+        "constat": "Aucune des 35 entrées de carte des preuves du jeu compagnon ne porte le champ section, que la page 13 exige ; elles portent verified, posé par le vérificateur.",
+        "preuves": [
+          {
+            "source": "MS",
+            "page": 13,
+            "texte": "{claim, json_path, verbatim, section}"
+          },
+          {
+            "source": "HF_ANNOT",
+            "mesure": "entrees_de_carte",
+            "attendu": 35
+          },
+          {
+            "source": "HF_ANNOT",
+            "mesure": "entrees_avec_section",
+            "attendu": 0
+          }
+        ]
+      },
+      {
+        "id": "EC3",
+        "constat": "Deux entrées marquées verified ont un extrait de moins de 8 caractères (« 6.1 » et « CTO »), sous la borne de la page 13.",
+        "preuves": [
+          {
+            "source": "MS",
+            "page": 13,
+            "texte": "a boundary constraint ensuring that the verbatim span remains within a defined length range of 8 to 240 characters"
+          },
+          {
+            "source": "HF_ANNOT",
+            "mesure": "extraits_verifies_trop_courts",
+            "attendu": 2
+          }
+        ]
+      },
+      {
+        "id": "EC4",
+        "constat": "Dans 12 des 14 exemples qui ont des scores s_m, leurs clés ne reprennent pas exactement les libellés des critères obligatoires de l'offre.",
+        "preuves": [
+          {
+            "source": "HF_ANNOT",
+            "mesure": "exemples_avec_scores_sm",
+            "attendu": 14
+          },
+          {
+            "source": "HF_ANNOT",
+            "mesure": "cles_sm_differentes_des_criteres",
+            "attendu": 12
+          }
+        ]
+      }
+    ]
+  },
+  "supervision_reelle": {
+    "extract": "Faits annotés par IA, ancrage source et dérivations temporelles par code; inconnues préservées.",
+    "mh_nh": "Jugements IA de documentation explicite, jamais absence réelle de capacité; phi/n_gaps calculés par code.",
+    "rerank": "Jugement faible IA de fit documenté0..1, non calibré sur des recruteurs; pas formuleV4.4 ni résultat de recrutement.",
+    "verify": "Script déterministe; aucun exemple Verify dans l’entraînement."
+  }
+}

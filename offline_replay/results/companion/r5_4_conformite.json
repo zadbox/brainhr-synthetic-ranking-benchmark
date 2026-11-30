@@ -1,0 +1,1152 @@
+{
+ "status": "fictional corpus, oracle extraction; not a real-data or model result",
+ "inputs": {
+  "calibration": "01b888a265bcad2ddb837bb6761d7e09f1e63a4bbf4054b5a49ac4a8662abe64",
+  "evaluation": "aa2be49e03ccf1776d6caf9dcd3e7d2b6127e82edc4e816583078ab4bb4de013",
+  "holdout": "bc95c5384c72984631b17498da573a739d8c472716f741a23811db644e8f5936",
+  "synonyms": "a4095de700286bb6e5d52142abb36c0c3dee06082f252b87af5fb62b0f0eb863"
+ },
+ "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+ "counts": {
+  "calibration": {
+   "candidates": 500,
+   "missions": 10,
+   "phi_gt_1": 257
+  },
+  "evaluation": {
+   "candidates": 3000,
+   "missions": 30,
+   "phi_gt_1": 1541
+  },
+  "holdout": {
+   "candidates": 250,
+   "missions": 10,
+   "phi_gt_1": 118
+  }
+ },
+ "raw_cosine_negative": {
+  "calibration": "0/1100",
+  "evaluation": "0/7200",
+  "holdout": "0/600"
+ },
+ "ceilings": {
+  "submitted": {
+   "max_without_exact": 0.6,
+   "max_exact_only_c1": 0.7,
+   "note": "0.3 y + 0.3 c <= 0.60 < 0.72: no candidate without the exact term can pass"
+  },
+  "suggested": {
+   "max_without_exact": 0.8,
+   "needs_with_synonym": "c >= (0.72-0.35)/0.45 = 0.822",
+   "max_embedding_only": 0.45,
+   "max_exact_without_synonym": 0.65,
+   "note": "an exact match with no listed synonym in the CV can never pass (0.20 + 0.45 = 0.65)"
+  },
+  "suggested_y": {
+   "exact_needs": "c >= (0.72-0.55)/0.45 = 0.378",
+   "synonym_needs": "c >= 0.822",
+   "max_embedding_only": 0.45
+  },
+  "max_rule": {
+   "note": "any single signal >= tau passes"
+  }
+ },
+ "rules": {
+  "submitted": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 250,
+     "tn": 243,
+     "precision": 1.0,
+     "recall": 0.027237354085603113,
+     "f1": 0.05303030303030304,
+     "false_rejection_rate": 0.9727626459143969,
+     "false_rejections": "250/257",
+     "false_acceptances": "0/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "27/773",
+     "absent_criterion_accepted": "0/271"
+    },
+    "evaluation": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 1533,
+     "tn": 1459,
+     "precision": 1.0,
+     "recall": 0.005191434133679429,
+     "f1": 0.010329244673983214,
+     "false_rejection_rate": 0.9948085658663206,
+     "false_rejections": "1533/1541",
+     "false_acceptances": "0/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "129/5161",
+     "absent_criterion_accepted": "0/1689"
+    },
+    "holdout": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 118,
+     "tn": 132,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "118/118",
+     "false_acceptances": "0/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "27/412",
+     "absent_criterion_accepted": "0/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 221,
+     "fp": 2,
+     "fn": 36,
+     "tn": 241,
+     "precision": 0.9910313901345291,
+     "recall": 0.8599221789883269,
+     "f1": 0.9208333333333334,
+     "false_rejection_rate": 0.14007782101167315,
+     "false_rejections": "36/257",
+     "false_acceptances": "2/243",
+     "equivalent_term_recognised": "7/56",
+     "equivalent_term_in_lexicon_recognised": "7/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "4/271"
+    },
+    "evaluation": {
+     "tp": 1387,
+     "fp": 20,
+     "fn": 154,
+     "tn": 1439,
+     "precision": 0.9857853589196873,
+     "recall": 0.900064892926671,
+     "f1": 0.9409769335142469,
+     "false_rejection_rate": 0.099935107073329,
+     "false_rejections": "154/1541",
+     "false_acceptances": "20/1459",
+     "equivalent_term_recognised": "89/350",
+     "equivalent_term_in_lexicon_recognised": "89/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "21/1689"
+    },
+    "holdout": {
+     "tp": 100,
+     "fp": 3,
+     "fn": 18,
+     "tn": 129,
+     "precision": 0.970873786407767,
+     "recall": 0.847457627118644,
+     "f1": 0.9049773755656108,
+     "false_rejection_rate": 0.15254237288135594,
+     "false_rejections": "18/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "4/42",
+     "equivalent_term_in_lexicon_recognised": "4/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "8/255",
+    "tau_calibrated": "101/255"
+   }
+  },
+  "submitted_y": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1356,
+     "fp": 16,
+     "fn": 185,
+     "tn": 1443,
+     "precision": 0.9883381924198251,
+     "recall": 0.8799480856586632,
+     "f1": 0.9309989701338826,
+     "false_rejection_rate": 0.12005191434133679,
+     "false_rejections": "185/1541",
+     "false_acceptances": "16/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "17/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 221,
+     "fp": 2,
+     "fn": 36,
+     "tn": 241,
+     "precision": 0.9910313901345291,
+     "recall": 0.8599221789883269,
+     "f1": 0.9208333333333334,
+     "false_rejection_rate": 0.14007782101167315,
+     "false_rejections": "36/257",
+     "false_acceptances": "2/243",
+     "equivalent_term_recognised": "7/56",
+     "equivalent_term_in_lexicon_recognised": "7/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "4/271"
+    },
+    "evaluation": {
+     "tp": 1387,
+     "fp": 20,
+     "fn": 154,
+     "tn": 1439,
+     "precision": 0.9857853589196873,
+     "recall": 0.900064892926671,
+     "f1": 0.9409769335142469,
+     "false_rejection_rate": 0.099935107073329,
+     "false_rejections": "154/1541",
+     "false_acceptances": "20/1459",
+     "equivalent_term_recognised": "89/350",
+     "equivalent_term_in_lexicon_recognised": "89/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "21/1689"
+    },
+    "holdout": {
+     "tp": 100,
+     "fp": 3,
+     "fn": 18,
+     "tn": 129,
+     "precision": 0.970873786407767,
+     "recall": 0.847457627118644,
+     "f1": 0.9049773755656108,
+     "false_rejection_rate": 0.15254237288135594,
+     "false_rejections": "18/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "4/42",
+     "equivalent_term_in_lexicon_recognised": "4/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "70/255",
+    "tau_calibrated": "101/255"
+   }
+  },
+  "suggested": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 250,
+     "tn": 243,
+     "precision": 1.0,
+     "recall": 0.027237354085603113,
+     "f1": 0.05303030303030304,
+     "false_rejection_rate": 0.9727626459143969,
+     "false_rejections": "250/257",
+     "false_acceptances": "0/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "23/773",
+     "absent_criterion_accepted": "0/271"
+    },
+    "evaluation": {
+     "tp": 8,
+     "fp": 0,
+     "fn": 1533,
+     "tn": 1459,
+     "precision": 1.0,
+     "recall": 0.005191434133679429,
+     "f1": 0.010329244673983214,
+     "false_rejection_rate": 0.9948085658663206,
+     "false_rejections": "1533/1541",
+     "false_acceptances": "0/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "119/5161",
+     "absent_criterion_accepted": "0/1689"
+    },
+    "holdout": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 118,
+     "tn": 132,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "118/118",
+     "false_acceptances": "0/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "24/412",
+     "absent_criterion_accepted": "0/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 223,
+     "fp": 2,
+     "fn": 34,
+     "tn": 241,
+     "precision": 0.9911111111111112,
+     "recall": 0.867704280155642,
+     "f1": 0.9253112033195021,
+     "false_rejection_rate": 0.13229571984435798,
+     "false_rejections": "34/257",
+     "false_acceptances": "2/243",
+     "equivalent_term_recognised": "24/56",
+     "equivalent_term_in_lexicon_recognised": "24/24",
+     "exact_term_held_accepted": "762/773",
+     "absent_criterion_accepted": "4/271"
+    },
+    "evaluation": {
+     "tp": 1352,
+     "fp": 13,
+     "fn": 189,
+     "tn": 1446,
+     "precision": 0.9904761904761905,
+     "recall": 0.8773523685918235,
+     "f1": 0.9304886441844461,
+     "false_rejection_rate": 0.12264763140817651,
+     "false_rejections": "189/1541",
+     "false_acceptances": "13/1459",
+     "equivalent_term_recognised": "150/350",
+     "equivalent_term_in_lexicon_recognised": "150/150",
+     "exact_term_held_accepted": "5096/5161",
+     "absent_criterion_accepted": "14/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "11/42",
+     "equivalent_term_in_lexicon_recognised": "11/11",
+     "exact_term_held_accepted": "407/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "8/255",
+    "tau_calibrated": "66/255"
+   }
+  },
+  "suggested_y": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "759/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1333,
+     "fp": 14,
+     "fn": 208,
+     "tn": 1445,
+     "precision": 0.9896065330363771,
+     "recall": 0.8650227125243348,
+     "f1": 0.9231301939058173,
+     "false_rejection_rate": 0.13497728747566515,
+     "false_rejections": "208/1541",
+     "false_acceptances": "14/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5120/5161",
+     "absent_criterion_accepted": "15/1689"
+    },
+    "holdout": {
+     "tp": 94,
+     "fp": 3,
+     "fn": 24,
+     "tn": 129,
+     "precision": 0.9690721649484536,
+     "recall": 0.7966101694915254,
+     "f1": 0.8744186046511628,
+     "false_rejection_rate": 0.2033898305084746,
+     "false_rejections": "24/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "408/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 225,
+     "fp": 2,
+     "fn": 32,
+     "tn": 241,
+     "precision": 0.9911894273127754,
+     "recall": 0.8754863813229572,
+     "f1": 0.9297520661157026,
+     "false_rejection_rate": 0.1245136186770428,
+     "false_rejections": "32/257",
+     "false_acceptances": "2/243",
+     "equivalent_term_recognised": "24/56",
+     "equivalent_term_in_lexicon_recognised": "24/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "4/271"
+    },
+    "evaluation": {
+     "tp": 1406,
+     "fp": 20,
+     "fn": 135,
+     "tn": 1439,
+     "precision": 0.9859747545582047,
+     "recall": 0.9123945489941596,
+     "f1": 0.9477586788001348,
+     "false_rejection_rate": 0.08760545100584036,
+     "false_rejections": "135/1541",
+     "false_acceptances": "20/1459",
+     "equivalent_term_recognised": "150/350",
+     "equivalent_term_in_lexicon_recognised": "150/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "21/1689"
+    },
+    "holdout": {
+     "tp": 100,
+     "fp": 3,
+     "fn": 18,
+     "tn": 129,
+     "precision": 0.970873786407767,
+     "recall": 0.847457627118644,
+     "f1": 0.9049773755656108,
+     "false_rejection_rate": 0.15254237288135594,
+     "false_rejections": "18/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "11/42",
+     "equivalent_term_in_lexicon_recognised": "11/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "47/255",
+    "tau_calibrated": "120/255"
+   }
+  },
+  "max_rule": {
+   "tau_calibrated_on_calibration_split": 0.45,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 225,
+     "fp": 2,
+     "fn": 32,
+     "tn": 241,
+     "precision": 0.9911894273127754,
+     "recall": 0.8754863813229572,
+     "f1": 0.9297520661157026,
+     "false_rejection_rate": 0.1245136186770428,
+     "false_rejections": "32/257",
+     "false_acceptances": "2/243",
+     "equivalent_term_recognised": "24/56",
+     "equivalent_term_in_lexicon_recognised": "24/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "4/271"
+    },
+    "evaluation": {
+     "tp": 1406,
+     "fp": 37,
+     "fn": 135,
+     "tn": 1422,
+     "precision": 0.9743589743589743,
+     "recall": 0.9123945489941596,
+     "f1": 0.9423592493297588,
+     "false_rejection_rate": 0.08760545100584036,
+     "false_rejections": "135/1541",
+     "false_acceptances": "37/1459",
+     "equivalent_term_recognised": "150/350",
+     "equivalent_term_in_lexicon_recognised": "150/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "39/1689"
+    },
+    "holdout": {
+     "tp": 100,
+     "fp": 3,
+     "fn": 18,
+     "tn": 129,
+     "precision": 0.970873786407767,
+     "recall": 0.847457627118644,
+     "f1": 0.9049773755656108,
+     "false_rejection_rate": 0.15254237288135594,
+     "false_rejections": "18/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "11/42",
+     "equivalent_term_in_lexicon_recognised": "11/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 246,
+     "fp": 7,
+     "fn": 11,
+     "tn": 236,
+     "precision": 0.9723320158102767,
+     "recall": 0.9571984435797666,
+     "f1": 0.9647058823529413,
+     "false_rejection_rate": 0.042801556420233464,
+     "false_rejections": "11/257",
+     "false_acceptances": "7/243",
+     "equivalent_term_recognised": "45/56",
+     "equivalent_term_in_lexicon_recognised": "24/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "14/271"
+    },
+    "evaluation": {
+     "tp": 1420,
+     "fp": 119,
+     "fn": 121,
+     "tn": 1340,
+     "precision": 0.9226770630279402,
+     "recall": 0.9214795587280986,
+     "f1": 0.922077922077922,
+     "false_rejection_rate": 0.07852044127190136,
+     "false_rejections": "121/1541",
+     "false_acceptances": "119/1459",
+     "equivalent_term_recognised": "184/350",
+     "equivalent_term_in_lexicon_recognised": "150/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "172/1689"
+    },
+    "holdout": {
+     "tp": 106,
+     "fp": 5,
+     "fn": 12,
+     "tn": 127,
+     "precision": 0.954954954954955,
+     "recall": 0.8983050847457628,
+     "f1": 0.925764192139738,
+     "false_rejection_rate": 0.1016949152542373,
+     "false_rejections": "12/118",
+     "false_acceptances": "5/132",
+     "equivalent_term_recognised": "25/42",
+     "equivalent_term_in_lexicon_recognised": "11/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "12/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "120/255",
+    "tau_calibrated": "134/255"
+   }
+  },
+  "submitted__lexicon_miss": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 257,
+     "tn": 243,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "257/257",
+     "false_acceptances": "0/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "0/773",
+     "absent_criterion_accepted": "0/271"
+    },
+    "evaluation": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1541,
+     "tn": 1459,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "1541/1541",
+     "false_acceptances": "0/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "0/5161",
+     "absent_criterion_accepted": "0/1689"
+    },
+    "holdout": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 118,
+     "tn": 132,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "118/118",
+     "false_acceptances": "0/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "0/412",
+     "absent_criterion_accepted": "0/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1356,
+     "fp": 16,
+     "fn": 185,
+     "tn": 1443,
+     "precision": 0.9883381924198251,
+     "recall": 0.8799480856586632,
+     "f1": 0.9309989701338826,
+     "false_rejection_rate": 0.12005191434133679,
+     "false_rejections": "185/1541",
+     "false_acceptances": "16/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "17/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "0/255",
+    "tau_calibrated": "70/255"
+   }
+  },
+  "submitted_y__lexicon_miss": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1356,
+     "fp": 16,
+     "fn": 185,
+     "tn": 1443,
+     "precision": 0.9883381924198251,
+     "recall": 0.8799480856586632,
+     "f1": 0.9309989701338826,
+     "false_rejection_rate": 0.12005191434133679,
+     "false_rejections": "185/1541",
+     "false_acceptances": "16/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "17/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1356,
+     "fp": 16,
+     "fn": 185,
+     "tn": 1443,
+     "precision": 0.9883381924198251,
+     "recall": 0.8799480856586632,
+     "f1": 0.9309989701338826,
+     "false_rejection_rate": 0.12005191434133679,
+     "false_rejections": "185/1541",
+     "false_acceptances": "16/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "17/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "70/255",
+    "tau_calibrated": "70/255"
+   }
+  },
+  "suggested__lexicon_miss": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 257,
+     "tn": 243,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "257/257",
+     "false_acceptances": "0/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "0/773",
+     "absent_criterion_accepted": "0/271"
+    },
+    "evaluation": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1541,
+     "tn": 1459,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "1541/1541",
+     "false_acceptances": "0/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "0/5161",
+     "absent_criterion_accepted": "0/1689"
+    },
+    "holdout": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 118,
+     "tn": 132,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "false_rejection_rate": 1.0,
+     "false_rejections": "118/118",
+     "false_acceptances": "0/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "0/412",
+     "absent_criterion_accepted": "0/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 215,
+     "fp": 1,
+     "fn": 42,
+     "tn": 242,
+     "precision": 0.9953703703703703,
+     "recall": 0.8365758754863813,
+     "f1": 0.9090909090909091,
+     "false_rejection_rate": 0.16342412451361868,
+     "false_rejections": "42/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "751/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1310,
+     "fp": 9,
+     "fn": 231,
+     "tn": 1450,
+     "precision": 0.9931766489764974,
+     "recall": 0.8500973393900065,
+     "f1": 0.9160839160839161,
+     "false_rejection_rate": 0.14990266060999352,
+     "false_rejections": "231/1541",
+     "false_acceptances": "9/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5048/5161",
+     "absent_criterion_accepted": "10/1689"
+    },
+    "holdout": {
+     "tp": 93,
+     "fp": 3,
+     "fn": 25,
+     "tn": 129,
+     "precision": 0.96875,
+     "recall": 0.788135593220339,
+     "f1": 0.8691588785046729,
+     "false_rejection_rate": 0.211864406779661,
+     "false_rejections": "25/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "402/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "0/255",
+    "tau_calibrated": "24/255"
+   }
+  },
+  "suggested_y__lexicon_miss": {
+   "tau_calibrated_on_calibration_split": 0.4,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "759/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1333,
+     "fp": 14,
+     "fn": 208,
+     "tn": 1445,
+     "precision": 0.9896065330363771,
+     "recall": 0.8650227125243348,
+     "f1": 0.9231301939058173,
+     "false_rejection_rate": 0.13497728747566515,
+     "false_rejections": "208/1541",
+     "false_acceptances": "14/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5120/5161",
+     "absent_criterion_accepted": "15/1689"
+    },
+    "holdout": {
+     "tp": 94,
+     "fp": 3,
+     "fn": 24,
+     "tn": 129,
+     "precision": 0.9690721649484536,
+     "recall": 0.7966101694915254,
+     "f1": 0.8744186046511628,
+     "false_rejection_rate": 0.2033898305084746,
+     "false_rejections": "24/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "408/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1356,
+     "fp": 16,
+     "fn": 185,
+     "tn": 1443,
+     "precision": 0.9883381924198251,
+     "recall": 0.8799480856586632,
+     "f1": 0.9309989701338826,
+     "false_rejection_rate": 0.12005191434133679,
+     "false_rejections": "185/1541",
+     "false_acceptances": "16/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "17/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "47/255",
+    "tau_calibrated": "70/255"
+   }
+  },
+  "max_rule__lexicon_miss": {
+   "tau_calibrated_on_calibration_split": 0.45,
+   "tau_0.72": {
+    "calibration": {
+     "tp": 218,
+     "fp": 1,
+     "fn": 39,
+     "tn": 242,
+     "precision": 0.9954337899543378,
+     "recall": 0.8482490272373541,
+     "f1": 0.9159663865546218,
+     "false_rejection_rate": 0.1517509727626459,
+     "false_rejections": "39/257",
+     "false_acceptances": "1/243",
+     "equivalent_term_recognised": "0/56",
+     "equivalent_term_in_lexicon_recognised": "0/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "3/271"
+    },
+    "evaluation": {
+     "tp": 1356,
+     "fp": 33,
+     "fn": 185,
+     "tn": 1426,
+     "precision": 0.9762419006479481,
+     "recall": 0.8799480856586632,
+     "f1": 0.9255972696245734,
+     "false_rejection_rate": 0.12005191434133679,
+     "false_rejections": "185/1541",
+     "false_acceptances": "33/1459",
+     "equivalent_term_recognised": "0/350",
+     "equivalent_term_in_lexicon_recognised": "0/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "35/1689"
+    },
+    "holdout": {
+     "tp": 96,
+     "fp": 3,
+     "fn": 22,
+     "tn": 129,
+     "precision": 0.9696969696969697,
+     "recall": 0.8135593220338984,
+     "f1": 0.8847926267281105,
+     "false_rejection_rate": 0.1864406779661017,
+     "false_rejections": "22/118",
+     "false_acceptances": "3/132",
+     "equivalent_term_recognised": "0/42",
+     "equivalent_term_in_lexicon_recognised": "0/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "3/146"
+    }
+   },
+   "tau_calibrated": {
+    "calibration": {
+     "tp": 232,
+     "fp": 6,
+     "fn": 25,
+     "tn": 237,
+     "precision": 0.9747899159663865,
+     "recall": 0.9027237354085603,
+     "f1": 0.9373737373737374,
+     "false_rejection_rate": 0.09727626459143969,
+     "false_rejections": "25/257",
+     "false_acceptances": "6/243",
+     "equivalent_term_recognised": "24/56",
+     "equivalent_term_in_lexicon_recognised": "3/24",
+     "exact_term_held_accepted": "773/773",
+     "absent_criterion_accepted": "13/271"
+    },
+    "evaluation": {
+     "tp": 1374,
+     "fp": 115,
+     "fn": 167,
+     "tn": 1344,
+     "precision": 0.9227669576897246,
+     "recall": 0.8916288124594419,
+     "f1": 0.9069306930693071,
+     "false_rejection_rate": 0.10837118754055808,
+     "false_rejections": "167/1541",
+     "false_acceptances": "115/1459",
+     "equivalent_term_recognised": "71/350",
+     "equivalent_term_in_lexicon_recognised": "37/150",
+     "exact_term_held_accepted": "5161/5161",
+     "absent_criterion_accepted": "168/1689"
+    },
+    "holdout": {
+     "tp": 102,
+     "fp": 5,
+     "fn": 16,
+     "tn": 127,
+     "precision": 0.9532710280373832,
+     "recall": 0.864406779661017,
+     "f1": 0.9066666666666666,
+     "false_rejection_rate": 0.13559322033898305,
+     "false_rejections": "16/118",
+     "false_acceptances": "5/132",
+     "equivalent_term_recognised": "15/42",
+     "equivalent_term_in_lexicon_recognised": "1/11",
+     "exact_term_held_accepted": "412/412",
+     "absent_criterion_accepted": "12/146"
+    }
+   },
+   "undersold_qualified_accepted_eval": {
+    "tau_0.72": "70/255",
+    "tau_calibrated": "88/255"
+   }
+  }
+ },
+ "paired_vs_submitted_tau072_eval_mission_accuracy": {
+  "submitted_y": {
+   "mean_difference": 0.44400000000000006,
+   "ci_low": 0.424,
+   "ci_high": 0.4650000000000001,
+   "n": 30
+  },
+  "suggested": {
+   "mean_difference": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "n": 30
+  },
+  "suggested_y": {
+   "mean_difference": 0.43700000000000006,
+   "ci_low": 0.4183333333333334,
+   "ci_high": 0.4566666666666667,
+   "n": 30
+  },
+  "max_rule": {
+   "mean_difference": 0.4536666666666667,
+   "ci_low": 0.42933333333333346,
+   "ci_high": 0.47700000000000004,
+   "n": 30
+  }
+ }
+}

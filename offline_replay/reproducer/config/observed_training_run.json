@@ -1,0 +1,93 @@
+{
+  "base": {
+    "depot": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "revision": "8afb486c1db24fe5011ec46dfbe5b5dccdb575c2",
+    "reference_sha256": "6fd2cd805a08c45a5ae201568e06e7dafb6ed6d7d9c52ba17cd89ee55cd3da4c",
+    "source": "copie_verifiee"
+  },
+  "hyperparameters": {
+    "num_train_epochs": 3,
+    "per_device_train_batch_size": 2,
+    "per_device_eval_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "lr_scheduler_type": "cosine",
+    "optim": "paged_adamw_8bit",
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "max_grad_norm": 0.3,
+    "logging_steps": 1,
+    "logging_nan_inf_filter": false,
+    "eval_strategy": "steps",
+    "save_strategy": "steps",
+    "report_to": "none",
+    "remove_unused_columns": false,
+    "dataloader_drop_last": false,
+    "load_best_model_at_end": false,
+    "echauffement": 0.03,
+    "lora": {
+      "r": 64,
+      "lora_alpha": 128,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "bias": "none",
+      "task_type": "CAUSAL_LM"
+    },
+    "pas_eval": 100,
+    "pas_sauvegarde": 100
+  },
+  "arguments": {
+    "mode": "entrainement",
+    "sortie": "/workspace/sorties_entrainement/entrainement",
+    "masque": "assistant",
+    "longueur_max": 4096,
+    "troncature": "refuser",
+    "train": "/workspace/jeu/train.jsonl",
+    "validation": "/workspace/jeu/validation.jsonl",
+    "scellement_dir": "/workspace/jeu/scelle",
+    "politique_donnees": "fusion_reelle_ia_v1",
+    "verrou": "/workspace/sorties_entrainement/verrou.json",
+    "graine": 20261108,
+    "echeance_s": 82620.0,
+    "base": "/workspace/base",
+    "garde_apres_pas": 10,
+    "garde_fenetre": 100,
+    "garde_ecarts_types": 2.0,
+    "garde_confirmations": 3,
+    "garde_facteur_evaluation": 0.16,
+    "garde_marge_s": 120.0,
+    "fichier_arret": "/workspace/arret_entrainement",
+    "tailles_libres": false,
+    "reprendre_de": null,
+    "accepter_version_differente": null
+  },
+  "environnement": {
+    "versions": {
+      "python": "3.12.3",
+      "torch": "2.8.0+cu128",
+      "transformers": "5.22.1",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.50.2",
+      "accelerate": "1.15.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.2"
+    }
+  },
+  "training_completed": true,
+  "updates": 1125,
+  "epochs": 3,
+  "data_repo": "mounimzad/brainhr-fusion-annotations-20261110",
+  "source_manifest_sha256": "114d2443294c1f99a6d083655b16e911e20b286651011154fc6a22ee6338f719"
+}

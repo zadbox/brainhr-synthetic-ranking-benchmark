@@ -1,0 +1,113 @@
+{
+  "analysis": "per_source_and_role; no pooled global score; bootstrap only with at least two connected components; unknown real facts excluded from known-fact F1",
+  "confirmatory_test_reserved": false,
+  "files": {
+    "test": {
+      "rows": 388,
+      "sha256": "5f512cdb2c62da7f396057a0d6faada5d305ae3f9f8e3297d692ad514a8c3226"
+    },
+    "train": {
+      "rows": 5994,
+      "sha256": "2d12a1a2fdf7b06c9f52784505fbe8b1d5947e34c09843c26525894d8f65565e"
+    },
+    "validation": {
+      "rows": 692,
+      "sha256": "b7a473dd9e485ebe90270504ac3b59d19208a5e6f306088bca6a55c8710f0ba3"
+    }
+  },
+  "frozen_before_new_model_predictions": true,
+  "human_validated_reference_labels": 0,
+  "policy": "fusion_reelle_ia_v1",
+  "post_annotation_quality_exclusion": {
+    "candidate_groups": 1,
+    "exclusion_manifest_sha256": "3ec17ece05949b0f138f96a9124f3cf9945223311f37fa414038b3fe0ffbe069",
+    "reason": "AI semantic review found unsupported multidisciplinary leadership label; whole group withheld before training",
+    "training_examples": 3
+  },
+  "real_retained_sources": {
+    "conservative_groups": 476,
+    "cv_texts": 490,
+    "training_examples_all_splits": 1074
+  },
+  "real_supervision": {
+    "kind": "machine_generated_weak_labels",
+    "model": "gpt-6.1-sol",
+    "pairing": "constructed_not_observed",
+    "rerank": "teacher_judgment_not_v4.4_oracle",
+    "revision": "not_exposed_by_runtime"
+  },
+  "source_role_counts": {
+    "test": {
+      "reel_ia": {
+        "extract": 12,
+        "mh": 17,
+        "nh": 17,
+        "rerank": 17
+      },
+      "synthetique_v4_4": {
+        "extract": 50,
+        "mh": 70,
+        "nh": 65,
+        "rerank": 65
+      },
+      "vision_1000": {
+        "extract": 75,
+        "mh": 0,
+        "nh": 0,
+        "rerank": 0
+      }
+    },
+    "train": {
+      "reel_ia": {
+        "extract": 158,
+        "mh": 245,
+        "nh": 245,
+        "rerank": 245
+      },
+      "synthetique_v4_4": {
+        "extract": 850,
+        "mh": 1200,
+        "nh": 1100,
+        "rerank": 1100
+      },
+      "vision_1000": {
+        "extract": 851,
+        "mh": 0,
+        "nh": 0,
+        "rerank": 0
+      }
+    },
+    "validation": {
+      "reel_ia": {
+        "extract": 28,
+        "mh": 30,
+        "nh": 30,
+        "rerank": 30
+      },
+      "synthetique_v4_4": {
+        "extract": 100,
+        "mh": 140,
+        "nh": 130,
+        "rerank": 130
+      },
+      "vision_1000": {
+        "extract": 74,
+        "mh": 0,
+        "nh": 0,
+        "rerank": 0
+      }
+    }
+  },
+  "source_schema_versions": {
+    "reel_ia": "1.3",
+    "synthetique_v4_4": "1.2",
+    "vision_1000": "1.2"
+  },
+  "status": "exploratory_development_only",
+  "test_history": {
+    "real63": "new_machine_reference_development_examples_not_independent_human_gold",
+    "synthetic325": "development_audited",
+    "vision75": "already_evaluated_in_pilot_A"
+  },
+  "test_inputs_sha256": "9d72c7f2cbee3dc4117c91e02312a3b27090d975222251aa02780f61a3112d83"
+}

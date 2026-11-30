@@ -1,0 +1,167 @@
+{
+ "status": "fictional corpus, oracle extraction; describes the formulas, not recruitment",
+ "parameters": {
+  "tau": 0.72,
+  "alpha": 0.05,
+  "lam": 0.6,
+  "top_k": 10,
+  "reference_date": "2026-11-03",
+  "bonus_cap": 0.15,
+  "bonus_bands": [
+   [
+    0.9,
+    0.15
+   ],
+   [
+    0.8,
+    0.1
+   ],
+   [
+    0.7,
+    0.05
+   ]
+  ],
+  "section_weights": {
+   "tech": 0.4,
+   "exp": 0.35,
+   "formation": 0.15,
+   "transversal": 0.05,
+   "languages": 0.03,
+   "certifications": 0.02
+  },
+  "rerank_weights": {
+   "tech": 0.35,
+   "experience": 0.35,
+   "trajectory": 0.2,
+   "transversal": 0.1
+  }
+ },
+ "tau_phi": 0.72,
+ "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+ "range_audit": {
+  "candidates": 3000,
+  "accepted_by_phi": 1443,
+  "acceptance_decisions_changed": 0,
+  "acceptance_note": "phi does not depend on Eq. 3-8; normalization cannot change acceptance",
+  "section_cosines_negative": "247/14745",
+  "requested_sections_missing_in_cv": "255/15000",
+  "experience_criteria_per_offer": [
+   1
+  ],
+  "submitted_S_star_above_1": "0/1443",
+  "submitted_S_star_below_0": "0/1443",
+  "submitted_bonus_above_cap": "0/1443",
+  "submitted_S_star_max": 0.6993861742317676
+ },
+ "ranking_vs_submitted": {
+  "submitted": {
+   "missions": 30,
+   "kendall_tau_vs_submitted_min": 0.9999999999999998,
+   "kendall_tau_vs_submitted_mean": 1.0,
+   "top10_identical_order_missions": "30/30",
+   "top10_set_overlap_min": 10,
+   "top10_set_overlap_mean": 10.0,
+   "positions_changed_total": 0,
+   "ndcg10_mean": 0.6855904333998795
+  },
+  "clip_cosine_only": {
+   "missions": 30,
+   "kendall_tau_vs_submitted_min": 0.9867109634551494,
+   "kendall_tau_vs_submitted_mean": 0.9962387177146629,
+   "top10_identical_order_missions": "22/30",
+   "top10_set_overlap_min": 9,
+   "top10_set_overlap_mean": 9.966666666666667,
+   "positions_changed_total": 106,
+   "ndcg10_mean": 0.6838021369093839
+  },
+  "renormalize_only": {
+   "missions": 30,
+   "kendall_tau_vs_submitted_min": 0.9955703211517165,
+   "kendall_tau_vs_submitted_mean": 0.9997517909966611,
+   "top10_identical_order_missions": "28/30",
+   "top10_set_overlap_min": 10,
+   "top10_set_overlap_mean": 10.0,
+   "positions_changed_total": 8,
+   "ndcg10_mean": 0.6858601791939459
+  },
+  "cap_and_clip_only": {
+   "missions": 30,
+   "kendall_tau_vs_submitted_min": 0.9999999999999998,
+   "kendall_tau_vs_submitted_mean": 1.0,
+   "top10_identical_order_missions": "30/30",
+   "top10_set_overlap_min": 10,
+   "top10_set_overlap_mean": 10.0,
+   "positions_changed_total": 0,
+   "ndcg10_mean": 0.6855904333998795
+  },
+  "normalized": {
+   "missions": 30,
+   "kendall_tau_vs_submitted_min": 0.9867109634551494,
+   "kendall_tau_vs_submitted_mean": 0.995990508711324,
+   "top10_identical_order_missions": "20/30",
+   "top10_set_overlap_min": 9,
+   "top10_set_overlap_mean": 9.966666666666667,
+   "positions_changed_total": 114,
+   "ndcg10_mean": 0.6840718827034503
+  },
+  "paired_ndcg10_normalized_minus_submitted": {
+   "mean_difference": -0.0015185506964293161,
+   "ci_low": -0.0041816805463881,
+   "ci_high": 0.0004940936756439174,
+   "n": 30
+  }
+ },
+ "worked_example": {
+  "mission_id": "ev00",
+  "candidate_id": "ev00-c006",
+  "requested_sections": [
+   "tech",
+   "exp",
+   "formation",
+   "transversal",
+   "languages"
+  ],
+  "raw_cosine": {
+   "tech": 0.8072,
+   "exp": 0.4417,
+   "formation": -0.0247,
+   "transversal": 0.4761,
+   "languages": 0.53,
+   "certifications": null
+  },
+  "normalized_cosine": {
+   "tech": 0.8072,
+   "exp": 0.4417,
+   "formation": 0.0,
+   "transversal": 0.4761,
+   "languages": 0.53,
+   "certifications": 0.0
+  },
+  "nice_to_have_missing": 0,
+  "experience_scores": [
+   0.3909
+  ],
+  "submitted": {
+   "S_base": 0.5135,
+   "S_pen": 0.5135,
+   "B_exp": 0.0,
+   "S_star": 0.5135
+  },
+  "normalized": {
+   "S_base": 0.5277,
+   "S_pen": 0.5277,
+   "B_exp": 0.0,
+   "S_star": 0.5277
+  },
+  "r_C_source": "generator target rerank answer (oracle), not a model output",
+  "r_C_sections": {
+   "tech": 1.0,
+   "experience": 0.92,
+   "trajectory": 1.0,
+   "transversal": 0.5
+  },
+  "r_C": 0.922,
+  "S_final_normalized": 0.6854,
+  "S_final_submitted_form": 0.6769
+ }
+}

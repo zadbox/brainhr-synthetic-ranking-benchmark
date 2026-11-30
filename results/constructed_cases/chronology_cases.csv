@@ -1,0 +1,23 @@
+﻿case,proposed_one_year_disposition,flag_count,flags,nonreview_flags,duration_years
+gap_0_non renseignée,meets_documented_year,0,,0,2.0
+gap_0_formation,meets_documented_year,0,,0,2.0
+gap_0_congé familial,meets_documented_year,0,,0,2.0
+gap_5_non renseignée,meets_documented_year,0,,0,2.0
+gap_5_formation,meets_documented_year,0,,0,2.0
+gap_5_congé familial,meets_documented_year,0,,0,2.0
+gap_6_non renseignée,meets_documented_year,1,gap_to_clarify,0,2.0
+gap_6_formation,meets_documented_year,1,gap_to_clarify,0,2.0
+gap_6_congé familial,meets_documented_year,1,gap_to_clarify,0,2.0
+gap_12_non renseignée,meets_documented_year,1,gap_to_clarify,0,2.0
+gap_12_formation,meets_documented_year,1,gap_to_clarify,0,2.0
+gap_12_congé familial,meets_documented_year,1,gap_to_clarify,0,2.0
+dob_2004-05,meets_documented_year,0,,0,1.0
+dob_1990-05,meets_documented_year,0,,0,1.0
+missing_start,human_review,1,unparsed_dates,0,0.0
+bad_end,human_review,0,,0,7.833333333333333
+missing_end,human_review,0,,0,7.833333333333333
+declared_ongoing,meets_documented_year,0,,0,7.833333333333333
+inverted,human_review,1,infeasible_dates,0,0.0
+future,human_review,1,infeasible_dates,0,1.0
+salaried,meets_documented_year,1,overlap_to_clarify,0,2.0
+freelance,meets_documented_year,0,,0,2.0

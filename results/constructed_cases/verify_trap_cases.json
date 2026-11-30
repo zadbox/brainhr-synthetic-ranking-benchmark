@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "status": "constructed cases, designer labels; not an independent annotation or a system rate",
+  "cases": 8,
+  "non_supported_cases": 6,
+  "non_supported_rejected_by_verify": 2,
+  "non_supported_accepted_by_verify": 4,
+  "accepted_despite_semantic_error": [
+   "Has Spark experience (negation in source)",
+   "Led a Kubernetes migration (another person did)",
+   "Senior SQL expert (intern assisting on queries)",
+   "Five years of data engineering"
+  ]
+ },
+ "rows": [
+  {
+   "construction_label": "supported",
+   "claim": "Builds Airflow pipelines",
+   "json_path": "experiences_professionnelles[0].missions[0]",
+   "verify_accepts": true,
+   "reason": "ok"
+  },
+  {
+   "construction_label": "contradictory",
+   "claim": "Has Spark experience (negation in source)",
+   "json_path": "experiences_professionnelles[0].missions[1]",
+   "verify_accepts": true,
+   "reason": "ok"
+  },
+  {
+   "construction_label": "unsupported",
+   "claim": "Led a Kubernetes migration (another person did)",
+   "json_path": "experiences_professionnelles[1].missions[0]",
+   "verify_accepts": true,
+   "reason": "ok"
+  },
+  {
+   "construction_label": "unsupported",
+   "claim": "Senior SQL expert (intern assisting on queries)",
+   "json_path": "experiences_professionnelles[1].missions[1]",
+   "verify_accepts": true,
+   "reason": "ok"
+  },
+  {
+   "construction_label": "partially_supported",
+   "claim": "Five years of data engineering",
+   "json_path": "experiences_professionnelles[0].poste",
+   "verify_accepts": true,
+   "reason": "ok"
+  },
+  {
+   "construction_label": "supported",
+   "claim": "Builds Airflow pipelines, but quotation linked to the wrong JSON path",
+   "json_path": "experiences_professionnelles[1].missions[1]",
+   "verify_accepts": false,
+   "reason": "verbatim_not_at_path"
+  },
+  {
+   "construction_label": "unsupported",
+   "claim": "Quotation absent from the CV",
+   "json_path": "experiences_professionnelles[0].missions[0]",
+   "verify_accepts": false,
+   "reason": "verbatim_not_in_source"
+  },
+  {
+   "construction_label": "unsupported",
+   "claim": "Path that does not exist",
+   "json_path": "experiences_professionnelles[4].missions[0]",
+   "verify_accepts": false,
+   "reason": "path_not_found"
+  }
+ ]
+}
