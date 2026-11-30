@@ -6,7 +6,7 @@ This repository holds the evaluation code, the fictional ranking benchmark, the 
 
 All CVs, candidates, offers, contact strings and organisations in both repositories are fictitious. No real CV and no text derived from a real CV is included.
 
-> **Confidentiality of real CVs.** CVs received from client organisations and candidates are confidential and are not shared, in any form: no text, extract, file name or identifier. To let readers inspect and rerun every component, we release synthetic CVs and offers built for this purpose instead.
+> **Data availability.** We withhold all 1,074 task examples derived from 490 real CVs, including their reference annotations, to protect candidate confidentiality and minimise the disclosure of personal data under the GDPR. The public dataset contains 6,000 synthetic task examples.
 
 ---
 
@@ -259,7 +259,7 @@ The guide in [`annotation_guidelines.md`](annotation_guidelines.md) (French, as 
 
 - Relevance grades, eligibility and references come from the synthetic generator; they are not recruiter judgements.
 - The synthetic material reproduces the synthetic metrics reported in the manuscript. It cannot recover results obtained on real-derived rows, other checkpoints or other mission pools.
-- Protected applicant documents, raw real-derived predictions and historical judgements are not released. The real-derived reference labels referred to in the evaluation code are machine annotations anchored in the source documents, not independently validated human labels.
+- For the withheld subset, the reported scores measure agreement with the reference model. Independent human validation of its targets has not been established. [Reference protocol](offline_replay/reproducer/engine/studies/qlora_nf4_reproduction_20261106/runs/fusion_reelle_20261110/SPECIFICATION_REELLE_1_3.json).
 - The manuscript's historical Tables 2 and 3 describe different data from this benchmark.
 
 ---
