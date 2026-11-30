@@ -4,10 +4,10 @@
  "engine/brainhr_plus/normalize.py": "d146d8ce7038236bdf1c4969cd8e4fd4b59519a01b02ea2543e4d183f4323fda",
  "engine/studies/qlora_nf4_reproduction_20261106/lanceur/lancer_qlora_nf4.py": "e8939bbf4549616ba5fc97cf3c5971e722c932f1d85af77de9902144f34a5a25",
  "engine/studies/qlora_nf4_reproduction_20261106/lanceur/base_verifiee.py": "60a7831645446b2ccfca1936225c35b1e2a16defa5d90dd9f80bd4276e242e57",
- "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_extract.py": "0ce757ff13f335930b22fcc552d07e97c6cf3de2befe532d3a35345157247c7b",
- "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_rjdb.py": "330c5f4a642f6e375ee85f2453e4978556bedfdc1701c92402374925eba55689",
+ "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_extract.py": "f610ed6a39324962cacb9767c4ebaaf57605d6c890be6c1ad83ee66dd98512da",
+ "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_rjdb.py": "a4f76550028ac686f1de52115dfb8c3d3651b07c528d37e32c0f6ccfc89b4848",
  "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_mixte.py": "dd84cf827e23ff5251f63964e43f78043a0acc0443fe555cd07d3db09749eb13",
- "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_quatre_roles.py": "9b72b24736a8559f1ae07a1799a41247429eaa420775bb2350a1893bb5bdda47",
+ "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_quatre_roles.py": "886c7093db4facfcf2274a26121388511879f1ec2c2f4758aa08e19a68fbfc7e",
  "engine/studies/qlora_nf4_reproduction_20261106/lanceur/scellement_unifie.py": "44c94eecda321a5f4be4edd724f308e44b93deb27254fb3fedea334d8790652e",
  "engine/studies/qlora_nf4_reproduction_20261106/lanceur/predire.py": "ea046b64077fb2030e678675766cf66ff0ba1ff6081d3b7b5564bd332a6301c6",
  "engine/studies/qlora_nf4_reproduction_20261106/lanceur/jeu_scelle.py": "3f6c1d45413cca1b1dc0e5c1afc8dc3b44b630d41abf6c4ac045da5456dd0bb4"

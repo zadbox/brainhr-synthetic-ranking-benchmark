@@ -6,7 +6,7 @@ still refuses these rows: they have no candidate, offer, mission or historical t
 their layout templates are shared by the three splits. This path is separate and says so in every
 file it writes (« politique »). Nothing is invented to satisfy the historical checks: no offer,
 mission or template identifier is made up, and the templates are declared shared, never presented
-as separated (Codex, AVIS_MAPPING.txt, 8 November 2026).
+as separated (internal mapping review).
 
 Each row must have:
   - « fonction » equal to « extract » and no offer (« offer_text » absent or null);

@@ -1,6 +1,6 @@
 # Évaluation exploratoire du corpus synthétique et réel annoté par IA
 
-Le corpus conserve les 6 000 conversations synthétiques et leurs anciens splits. La source `reel_ia` ajoute des CV désidentifiés, annotés directement par Codex, et quatre instantanés structurés d'offres du produit. Les annonces originales et les candidatures CV–offre observées ne sont pas établies. Les associations sont construites par une règle lexicale figée, dans des familles d'offres et des groupes de CV séparés entre splits. Les extractions Llama locales, refusées après une revue sémantique de 13 références sur 13, restent hors entraînement.
+Le corpus conserve les 6 000 conversations synthétiques et leurs anciens splits. La source `reel_ia` ajoute des CV désidentifiés, annotés directement par un modèle de langage, et quatre instantanés structurés d'offres du produit. Les annonces originales et les candidatures CV–offre observées ne sont pas établies. Les associations sont construites par une règle lexicale figée, dans des familles d'offres et des groupes de CV séparés entre splits. Les extractions Llama locales, refusées après une revue sémantique de 13 références sur 13, restent hors entraînement.
 
 ## Contrats et références
 

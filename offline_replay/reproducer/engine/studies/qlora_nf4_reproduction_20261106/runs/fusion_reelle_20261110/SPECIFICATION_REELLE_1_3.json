@@ -101,7 +101,7 @@
     },
     {
       "chemin": "provenance",
-      "choix": "Annotation machine directe Codex, révision exacte non exposée, human_validated=false; normaliseur et entrées liés par empreintes. Brouillons Llama locaux refusés pour qualité."
+      "choix": "Annotation machine directe par modèle de langage, révision exacte non exposée, human_validated=false; normaliseur et entrées liés par empreintes. Brouillons Llama locaux refusés pour qualité."
     },
     {
       "chemin": "specification_sha256",
@@ -2092,7 +2092,7 @@
   "points_ouverts": [
     {
       "id": "REAL_LIMITS",
-      "constat": "Absence de gold humain indépendant, d’annonce originale, de candidature CV-offre observée et de révision exacte exposée pour l’enseignant Codex. Usage sous instruction utilisateur et accords déclarés, portée documentaire non certifiée."
+      "constat": "Absence de gold humain indépendant, d’annonce originale, de candidature CV-offre observée et de révision exacte exposée pour le modèle annotateur. Usage sous instruction utilisateur et accords déclarés, portée documentaire non certifiée."
     }
   ],
   "ecarts_releves": [

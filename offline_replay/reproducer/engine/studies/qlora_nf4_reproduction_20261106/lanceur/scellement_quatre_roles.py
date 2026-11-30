@@ -2,8 +2,8 @@
 """Sealing and binding of a four-role set (Extract, MH, NH, Rerank) with the contract per CV: policy « quatre_roles_v1 ».
 
 Register: SUBSTITUTION EXPERIMENT, exploratory. Rows: a rule-built synthetic four-role corpus with the contract per CV
-of the specification IN FORCE, paires/specification_fonctions.json (Codex's complement v3 under v1.1; the v4 rebuilt by
-Claude under v1.2). No human annotation, no real CV. Not the paper's corpus. One row = one answer of one role for one CV
+of the specification IN FORCE, paires/specification_fonctions.json (complement v3 under v1.1; the v4 rebuilt
+under v1.2). No human annotation, no real CV. Not the paper's corpus. One row = one answer of one role for one CV
 (and its offer).
 
 Specification: never a constant here. Its SHA-256 is read from the installed file, which is one of the sealing tools
@@ -25,7 +25,7 @@ another split, and protocole.audit_contenu refuses that. Here:
     on the loaded rows and those of the test documents in train and validation from the fingerprints, and refuses
     any difference. There is no option, argument or variable that skips or zeroes this measure;
   - the role instructions (system messages) are measured per role and split: shared between splits (PARTAGE_DECLARE,
-    as in Codex v3, where template_id passes the strict check only because it names the split, measured and declared)
+    as in v3, where template_id passes the strict check only because it names the split, measured and declared)
     or proper to each split (DISTINCTES, as in the v4); the status is recomputed, never assumed;
   - on the Mac only, at sealing: the historical row validator (paires/valider_paires.valider_lignes: answer schema,
     canonical form, consistency, anchoring of every evidence) must refuse nothing; the content separation of offers

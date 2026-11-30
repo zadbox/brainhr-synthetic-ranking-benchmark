@@ -1,6 +1,6 @@
 # A qualified candidate excluded by filtering
 
-Mission `r5-eval-00` concerns a Executive Assistant. The generated offer requires Meeting minutes, Microsoft Office, Records management. Candidate `r5-eval-00-c000` presents the role “Senior Executive Assistant”.
+Mission `r5-eval-00` concerns an Executive Assistant. The generated offer requires Meeting minutes, Microsoft Office, Records management. Candidate `r5-eval-00-c000` presents the role “Senior Executive Assistant”.
 
 | Field | Observed value |
 |---|---|

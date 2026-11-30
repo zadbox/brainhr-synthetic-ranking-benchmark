@@ -10,7 +10,7 @@ changed and still refuses these rows: it requires candidate_id, offer_id, missio
 each verified disjoint between the splits. RJDB has no recruitment mission, and the instruction
 (template_id, « consigne, gabarit d'invite » in paires/SPECIFICATION_PAIRES.md) is one text shared by
 the three splits by design. Filling mission_id or renaming the instruction per split would invent a
-separation (Codex, coordination/contre_revue_pilote_20261108/AVIS_MAPPING.txt: « Ne pas inventer des
+separation (internal mapping review: « Ne pas inventer des
 missions ni renommer des gabarits pour satisfaire ces contrôles »). The offer and the synthetic
 candidate exist, but each belongs to exactly one triplet: both are indexed by « triplet_id », and
 quasi-identical offers or CVs of different triplets are merged into « groupe_id » by axe 3. Nothing is

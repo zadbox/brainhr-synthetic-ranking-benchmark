@@ -67,7 +67,7 @@ NOM_RESULTATS, NOM_RESUME = "resultats_quatre_roles.json", "resume_quatre_roles.
 OK, REFUS_DONNEES, REFUS_ENVIRONNEMENT = 0, 3, 5
 AVERTISSEMENTS = (
     "Expérience exploratoire: 6000 exemples synthétiques plus CV réels désidentifiés annotés par IA; aucun gold humain.",
-    "Références réelles = annotations machine Codex ancrées, pas vérité indépendante ni résultat de recrutement; brouillons Llama locaux refusés pour défaut de qualité.",
+    "Références réelles = annotations machine ancrées (modèle de langage), pas vérité indépendante ni résultat de recrutement; brouillons Llama locaux refusés pour défaut de qualité.",
     "Offres réelles = instantanés structurés du produit, annonces originales non retrouvées; associations CV-offre construites et familles séparées.",
     "Extract réel1.3 conserve dates partielles et nulls; F1 sur faits connus exclut les nulls; conformité du schéma et couverture temporelle rapportées séparément.",
     "Rerank réel = appréciation faible d'enseignant, distincte de l'oracle déterministe V4.4. Aucun score global mélangeant les sources.",
